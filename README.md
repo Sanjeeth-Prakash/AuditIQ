@@ -85,7 +85,32 @@ Every processed call gets a full report page:
                    light / dark · live WebSocket progress
 ```
 
-Analysis and scoring run as a single Ollama call — cutting inference time ~40% vs two separate prompts. Progress streams to the browser over WebSocket so the UI updates in real time as each stage completes.
+Analysis and scoring run as a single Ollama call — cutting inference time ~40% vs two separate prompts.
+
+---
+
+## Real call results
+
+14 public YouTube recordings processed end-to-end (audio → transcript → scores). 2 timed out on CPU (longest calls, >10 min on base Whisper).
+
+| Call | Duration | QA | PTP | Reason |
+|---|---|---|---|---|
+| Tamil/Hindi RBI recovery call | 14m 46s | 60.9 | 5.0 | income\_reduction |
+| Mock collection call #24 | 2m 18s | 50.0 | 5.0 | — |
+| Debt collection fraud recording | 3m 40s | 50.0 | 5.0 | income\_reduction |
+| How to make a collection call | 2m 20s | 57.1 | 2.0 | customer\_busy |
+| SHUT DOWN debt collector | 6m 54s | 36.3 | 2.0 | disputed\_amount |
+| Professional debt collector process | 6m 52s | 61.8 | 3.0 | disputed\_amount |
+| Bajaj Finance wrong talk | — | 50.0 | **1.0** | already\_paid |
+| Make a collection call | 2m 10s | 50.0 | 2.0 | job\_loss |
+| How to deal with a debt collector | 11m 15s | 71.8 | 2.0 | disputed\_amount |
+| Medical collections — patient at work | 0m 42s | 51.7 | **1.0** | wrong\_number |
+| Successful medical collection call | 1m 28s | 61.3 | 3.0 | unaware\_of\_debt |
+| Debt collection calls (FTC guidance) | 1m 52s | 50.0 | **1.0** | — |
+| Interview Q&A (no real debtor) | 14m 51s | 78.8 | 1.5 | already\_paid |
+| Owaisi hospital recording | 4m 12s | 36.1 | 2.0 | disputed\_amount |
+
+PTP=1.0 on wrong number, already paid, and FTC "how to stop calls" scenarios — the v3 priority rules firing correctly. Progress streams to the browser over WebSocket so the UI updates in real time as each stage completes.
 
 ---
 
