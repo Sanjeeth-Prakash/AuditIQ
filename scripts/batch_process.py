@@ -99,7 +99,7 @@ def process_dir(directory: Path, audio_mode: bool = False, eval_mode: bool = Fal
                 continue
 
             # Wait up to 600s; sequential so the CPU does not queue more than 1 job at a time
-            call_data = wait_for_call(call_id, timeout=600)
+            call_data = wait_for_call(call_id, timeout=1200)
 
             if call_data["status"] == "complete":
                 analysis = call_data.get("analysis") or {}
