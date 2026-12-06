@@ -1,8 +1,53 @@
 # AuditIQ
 
-AI-powered QA platform for call centers. Upload a recording, get back a scored report — compliance flags, agent coaching notes, and payment propensity prediction. Works across any industry. Runs fully local, no API keys required.
+AI-powered QA platform for call centers. Upload a recording and get back a fully scored report — compliance flags, agent coaching notes, and payment propensity prediction. Works across any industry. Runs fully local, no API keys required.
 
 **Stack:** faster-whisper · Qwen 2.5 via Ollama · FastAPI · SQLite · WebSocket
+
+---
+
+## Dashboard
+
+![Dashboard](docs/screenshot-dashboard.png)
+
+The main dashboard gives a live view across all processed calls:
+
+- **Total calls / QA score / Propensity to pay** — headline stats updated in real time
+- **Score trend** — QA score and CSAT over time, plotted with ApexCharts
+- **Score distribution** — histogram of QA scores across the call pool
+- **Non-payment reasons** — breakdown of why customers aren't paying (income reduction, job loss, dispute, etc.)
+- **Propensity to pay** — donut chart splitting calls into high / mid / low PTP bands
+- **Complaint categories** — what customers are actually calling about
+
+---
+
+## Upload & processing pipeline
+
+![Upload](docs/screenshot-upload.png)
+
+Supports batch upload (multiple audio files + optional metadata CSV), single file, or pasted transcript. The pipeline panel on the right explains exactly what happens to every call:
+
+1. **Transcribe** — faster-whisper runs locally, detects language automatically, works for any language
+2. **Diarize** — pyannote separates agent vs customer speech
+3. **Analyse** — Qwen 2.5 scores sentiment, predicts propensity to pay, categorises the call
+4. **Score** — QA rubric evaluated per criterion against the transcript
+5. **Save** — results pushed to SQLite, dashboard updates live via WebSocket
+
+---
+
+## Call detail & scorecard
+
+![Call detail](docs/screenshot-call-detail.png)
+
+Every processed call gets a full report page:
+
+- **QA score, CSAT prediction, Propensity to Pay, Non-payment reason** — top-line metrics at a glance
+- **Call summary** — one-paragraph natural language summary of what happened on the call
+- **What the agent missed / Suggested actions** — coaching notes generated from the transcript
+- **Transcript** — full utterance-level transcript with agent/customer colour coding and timestamps
+- **QA scorecard** — per-criterion breakdown (0–100) with the evidence quote from the transcript and reasoning behind each score
+- **Talk time ratio** — visual split of how much the agent vs customer spoke
+- **Flagged moments** — specific timestamps where compliance events or significant moments occurred
 
 ---
 
@@ -40,7 +85,7 @@ AI-powered QA platform for call centers. Upload a recording, get back a scored r
                    light / dark · live WebSocket progress
 ```
 
-Analysis and scoring run as a single Ollama call — cutting inference time ~40% vs two separate prompts.
+Analysis and scoring run as a single Ollama call — cutting inference time ~40% vs two separate prompts. Progress streams to the browser over WebSocket so the UI updates in real time as each stage completes.
 
 ---
 
@@ -65,6 +110,8 @@ uvicorn backend.main:app --port 8000
 ```
 
 Whisper model sizes: `base` → `small` → `medium` (recommended) → `large-v3`
+
+No GPU required — Ollama auto-detects and fills VRAM first, spills remaining layers to RAM.
 
 ---
 
@@ -102,7 +149,7 @@ benchmarks/
   results.json            benchmark history
 
 PROMPTS.md                prompt documentation + PTP scoring rules
-rubric.yaml               QA scoring rubric
+rubric.yaml               QA scoring rubric (edit to customise criteria)
 ```
 
 ---
