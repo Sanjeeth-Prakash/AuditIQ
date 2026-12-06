@@ -1,0 +1,30 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+sqlalchemy>=2.0.36
+aiosqlite>=0.20.0
+
+# ASR — local, no API key needed
+faster-whisper>=1.0.0
+
+# Speaker diarization (optional — needs HF_TOKEN)
+pyannote.audio>=3.1.0
+torch>=2.0.0
+
+# AI / LLM
+anthropic>=0.40.0          # Claude API (primary cloud path)
+langchain-ollama>=0.2.0    # Ollama (free local fallback)
+langchain-core>=0.3.0
+
+# Config & utilities
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.0
+aiofiles>=24.1.0
+
+# Export
+reportlab>=4.2.0
+openpyxl>=3.1.0
+
+# Dev
+httpx>=0.27.0

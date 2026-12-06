@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload Calls — CallQA Banking</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/>
+          <rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/>
+          <rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-logo-name">CallQA</div>
+        <div class="sidebar-logo-sub">Banking Edition</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Monitor</div>
+      <a href="index.html">
+        <i data-lucide="layout-dashboard" width="14" height="14"></i>
+        Dashboard
+      </a>
+      <a href="upload.html" class="active">
+        <i data-lucide="upload-cloud" width="14" height="14"></i>
+        Upload calls
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Review</div>
+      <a href="index.html#calls">
+        <i data-lucide="phone-call" width="14" height="14"></i>
+        All calls
+      </a>
+      <a href="index.html#agents">
+        <i data-lucide="users" width="14" height="14"></i>
+        Agents
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Analytics</div>
+      <a href="index.html#analytics">
+        <i data-lucide="bar-chart-2" width="14" height="14"></i>
+        Collection analytics
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Research</div>
+      <a href="benchmarks.html">
+        <i data-lucide="flask-conical" width="14" height="14"></i>
+        Model Benchmarks
+      </a>
+    </nav>
+
+    <div class="theme-toggle">
+      <div style="font-size: 11px; color: var(--color-muted)">Upload calls</div>
+      <button class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+        <i data-lucide="sun" width="13" height="13" id="themeIconSun"></i>
+        <i data-lucide="moon" width="13" height="13" id="themeIconMoon" style="display:none"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <h1>Upload calls</h1>
+        <div class="page-header-sub">MP3 · WAV · M4A · OGG · FLAC · max 500 MB per file</div>
+      </div>
+      <a href="index.html" class="btn" style="text-decoration:none;font-size:var(--text-sm)">
+        <i data-lucide="arrow-left" width="13" height="13"></i>
+        Back to dashboard
+      </a>
+    </div>
+
+    <div class="upload-layout">
+
+      <!-- Input panel -->
+      <div class="card">
+        <div class="card-body" style="padding-bottom: var(--space-3)">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-batch">Batch upload</button>
+            <button class="tab-btn" data-tab="tab-single">Single file</button>
+            <button class="tab-btn" data-tab="tab-transcript">Paste transcript</button>
+          </div>
+
+          <!-- Batch tab -->
+          <div id="tab-batch" style="margin-top: var(--space-4)">
+            <div
+              class="drop-zone"
+              id="batchDropZone"
+              tabindex="0"
+              role="button"
+              aria-label="Drop audio files here or click to browse"
+            >
+              <div class="drop-zone-icon" style="display:flex;align-items:center;justify-content:center">
+                <i data-lucide="file-audio" style="width:36px;height:36px"></i>
+              </div>
+              <div class="drop-zone-label">Drop audio files here</div>
+              <div class="drop-zone-sub">or click to browse — multiple files supported</div>
+              <input type="file" id="batchFileInput" accept=".mp3,.wav,.m4a,.ogg,.flac,.webm" multiple style="display:none">
+            </div>
+            <div class="file-list" id="batchFileList"></div>
+
+            <div style="margin-top: var(--space-5); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4)">
+              <div class="form-group">
+                <label class="form-label" for="batchAgent">Agent name</label>
+                <input type="text" id="batchAgent" class="form-input" placeholder="e.g. Sarah Johnson">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="batchName">Batch label</label>
+                <input type="text" id="batchName" class="form-input" placeholder="e.g. Dec 5 morning batch">
+              </div>
+            </div>
+
+            <div style="margin-top: var(--space-4)">
+              <div class="form-group">
+                <label class="form-label">Customer metadata CSV <span style="color: var(--color-muted); font-weight: 400">(optional)</span></label>
+                <div
+                  class="drop-zone"
+                  id="metaDropZone"
+                  tabindex="0"
+                  style="padding: var(--space-5) var(--space-6);"
+                  role="button"
+                  aria-label="Drop metadata CSV here or click to browse"
+                >
+                  <div class="drop-zone-label">Drop metadata.csv here</div>
+                  <div class="drop-zone-sub">filename · customer_number · customer_name · loan_type · loan_amount · outstanding_balance · days_past_due · agent_notes</div>
+                  <input type="file" id="metaCsvInput" accept=".csv" style="display:none">
+                </div>
+                <p id="metaFileLabel" style="font-size: 12px; color: var(--color-muted); font-family: var(--font-mono); margin-top: var(--space-2)"></p>
+              </div>
+            </div>
+
+            <p id="batchError" class="error-msg" style="display:none; margin-top: var(--space-3)"></p>
+            <button class="btn btn-primary" id="uploadBatchBtn" style="margin-top: var(--space-5); width: 100%; height: 40px; font-size: var(--text-sm)">
+              <i data-lucide="upload" width="14" height="14"></i>
+              Upload &amp; process batch
+            </button>
+          </div>
+
+          <!-- Single file tab -->
+          <div id="tab-single" style="display:none; margin-top: var(--space-4)">
+            <div
+              class="drop-zone"
+              id="singleDropZone"
+              tabindex="0"
+              role="button"
+              aria-label="Drop audio file here or click to browse"
+            >
+              <div class="drop-zone-icon" style="display:flex;align-items:center;justify-content:center">
+                <i data-lucide="mic" style="width:36px;height:36px"></i>
+              </div>
+              <div class="drop-zone-label">Drop audio file here</div>
+              <div class="drop-zone-sub">MP3, WAV, M4A, OGG, FLAC · max 500 MB</div>
+              <input type="file" id="singleFileInput" accept=".mp3,.wav,.m4a,.ogg,.flac,.webm" style="display:none">
+            </div>
+            <p id="singleFileLabel" style="font-size: 12px; color: var(--color-muted); font-family: var(--font-mono); margin-top: var(--space-3)"></p>
+
+            <div class="form-group" style="margin-top: var(--space-4)">
+              <label class="form-label" for="singleAgent">Agent name</label>
+              <input type="text" id="singleAgent" class="form-input" placeholder="e.g. Sarah Johnson">
+            </div>
+
+            <p id="singleError" class="error-msg" style="display:none; margin-top: var(--space-3)"></p>
+            <button class="btn btn-primary" id="uploadSingleBtn" style="margin-top: var(--space-5); width: 100%; height: 40px; font-size: var(--text-sm)">
+              <i data-lucide="upload" width="14" height="14"></i>
+              Upload &amp; process
+            </button>
+          </div>
+
+          <!-- Transcript tab -->
+          <div id="tab-transcript" style="display:none; margin-top: var(--space-4)">
+            <div class="form-group">
+              <label class="form-label" for="transcriptText">Paste transcript</label>
+              <textarea id="transcriptText" class="form-input" rows="10" placeholder="Supported formats:
+[00:00:05] Agent: Hello, thank you for calling...
+[00:00:12] Customer: Hi, I need help with my account...
+
+— or —
+
+Agent: Hello, thank you for calling...
+Customer: Hi, I need help..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top: var(--space-4)">
+              <label class="form-label" for="transcriptAgent">Agent name</label>
+              <input type="text" id="transcriptAgent" class="form-input" placeholder="e.g. Sarah Johnson">
+            </div>
+
+            <p id="transcriptError" class="error-msg" style="display:none; margin-top: var(--space-3)"></p>
+            <button class="btn btn-primary" id="uploadTranscriptBtn" style="margin-top: var(--space-5); width: 100%; height: 40px; font-size: var(--text-sm)">
+              <i data-lucide="zap" width="14" height="14"></i>
+              Analyse transcript
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+
+        <!-- Progress box -->
+        <div class="card progress-box" id="progressBox">
+          <div class="card-header">
+            <span class="card-title" id="progressTitle">Processing…</span>
+          </div>
+          <div class="card-body">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="measured" style="font-size: 12px; margin-top: var(--space-2); color: var(--color-muted)" id="progressMsg"></p>
+            <div class="step-list" id="stepList"></div>
+          </div>
+        </div>
+
+        <!-- Pipeline info -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">Pipeline</span></div>
+          <div class="card-body" style="padding-top: var(--space-4)">
+            <ol style="display: flex; flex-direction: column; gap: var(--space-4); padding-left: 0">
+              <li style="display: flex; gap: var(--space-3); font-size: var(--text-sm)">
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); min-width: 20px; padding-top: 2px">01</span>
+                <span style="color: var(--color-ink-2)"><strong style="color: var(--color-ink); font-weight: 600">Transcribe</strong> — faster-whisper (local, free)</span>
+              </li>
+              <li style="display: flex; gap: var(--space-3); font-size: var(--text-sm)">
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); min-width: 20px; padding-top: 2px">02</span>
+                <span style="color: var(--color-ink-2)"><strong style="color: var(--color-ink); font-weight: 600">Diarize</strong> — pyannote identifies agent vs customer</span>
+              </li>
+              <li style="display: flex; gap: var(--space-3); font-size: var(--text-sm)">
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); min-width: 20px; padding-top: 2px">03</span>
+                <span style="color: var(--color-ink-2)"><strong style="color: var(--color-ink); font-weight: 600">Analyse</strong> — Qwen 14B scores sentiment, PTP, complaint category</span>
+              </li>
+              <li style="display: flex; gap: var(--space-3); font-size: var(--text-sm)">
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); min-width: 20px; padding-top: 2px">04</span>
+                <span style="color: var(--color-ink-2)"><strong style="color: var(--color-ink); font-weight: 600">Score</strong> — banking QA rubric evaluated per criterion</span>
+              </li>
+              <li style="display: flex; gap: var(--space-3); font-size: var(--text-sm)">
+                <span style="font-family: var(--font-mono); font-size: 11px; color: var(--color-muted); min-width: 20px; padding-top: 2px">05</span>
+                <span style="color: var(--color-ink-2)"><strong style="color: var(--color-ink); font-weight: 600">Save</strong> — results pushed to DB, dashboard updates</span>
+              </li>
+            </ol>
+            <div style="margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--rule-hair)">
+              <p style="font-size: 11px; font-weight: 500; color: var(--color-muted); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: var(--space-2)">Metadata CSV template</p>
+              <p style="font-size: 12px; color: var(--color-muted); font-family: var(--font-mono); line-height: 1.6">filename, customer_number, customer_name, loan_type, loan_amount, outstanding_balance, days_past_due, previous_payment_history, agent_notes, contact_attempt_number</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  // Theme — runs before anything else
+  (function() {
+    const saved = localStorage.getItem('qa-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+  })();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+
+    const toggle = document.getElementById('themeToggle');
+    const sun  = document.getElementById('themeIconSun');
+    const moon = document.getElementById('themeIconMoon');
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('qa-theme', t);
+      sun.style.display  = t === 'dark'  ? 'none' : '';
+      moon.style.display = t === 'light' ? 'none' : '';
+    }
+
+    // Set correct icon on load
+    applyTheme(localStorage.getItem('qa-theme') || 'light');
+
+    toggle?.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+  });
+</script>
+<script src="js/upload.js"></script>
+</body>
+</html>

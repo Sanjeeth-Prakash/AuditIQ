@@ -1,0 +1,132 @@
+# Prompt Documentation
+
+The LLM prompt lives in `backend/services/combined.py` as `COMBINED_PROMPT`. It runs once per call and returns a single JSON block containing both the call analysis and the QA scores.
+
+This file documents every scoring rule, the reasoning behind it, and how to change things without accidentally breaking other scenarios.
+
+---
+
+## Prompt structure
+
+```
+COMBINED_PROMPT
+├── Role definition
+├── Task: return ONE JSON block with two sections
+├── analysis {}
+│   ├── propensity_to_pay         (1–10 score)
+│   ├── complaint_category
+│   ├── non_payment_reason
+│   ├── flagged_moments[]
+│   └── summary
+└── qa_scores {}
+    └── per-criterion scores (0–100) + reasoning + evidence quote
+```
+
+The transcript is appended below the prompt, capped at `_MAX_UTTERANCES = 120` lines (~10–15 min of a typical call).
+
+---
+
+## Propensity to Pay (PTP) scoring
+
+PTP is the most important field. It predicts how likely the customer is to pay, on a 1–10 scale.
+
+### Current rules (v2 — 11-rule priority table)
+
+Apply the **first matching rule** in order:
+
+| Priority | Scenario | Score |
+|---|---|---|
+| 1 | Wrong person / wrong number contacted | **exactly 1** |
+| 2 | Customer claims already paid, gives reference | 1–2 |
+| 3 | Identity fraud / account opened fraudulently | 1–2 |
+| 4 | Customer demands supervisor or regulatory complaint, hangs up with no payment | 2–3 |
+| 5 | Customer disputes the amount owed and refuses to discuss payment | 2–4 |
+| 6 | Customer is verbally aggressive, no payment commitment | 2–4 |
+| 7 | Customer acknowledges debt but cannot commit, genuine hardship, partial openness to plan | 5–7 |
+| 8 | Customer asks for callback or more time, soft interest | 4–6 |
+| 9 | Customer makes a clear Promise To Pay with specific date and amount | 7–9 |
+| 10 | Perfect call: textbook compliance, explicit PTP with date and amount confirmed | 8–9 |
+| 11 | None of the above match | default 5 |
+
+### Why explicit rules matter
+
+The baseline prompt had one vague line: *"propensity_to_pay: 7-9 if PTP made, 1-3 if customer refused, 4-6 if uncertain."* Accuracy on the 9-scenario eval set was **22%** (2/9 correct).
+
+Main failures:
+- `wrong_person` → 7.0 (the agent did make contact, technically)
+- `great_agent` → 3.0 (the model scored the agent's performance, not the customer's payment likelihood)
+- `already_paid` → 4.5 (uncertain, because there's no payment *during* the call)
+
+After adding the priority table, `wrong_person` immediately dropped to 1.0.
+
+### Known remaining issue
+
+`ptp_broken` (customer made a PTP previously but is now calling to cancel): the model still scores 6–7 because it sees a PTP was made. Rule 9 fires before the broken-PTP context is considered.
+
+**Suggested fix**: add this rule between priority 8 and 9:
+
+> Customer references a previous PTP but is calling to cancel or reschedule with no new commitment → score 3–5.
+
+---
+
+## QA scoring rubric
+
+Criteria are defined in `rubric.yaml`. Each criterion has an `id`, `name`, `weight`, and description. The LLM scores 0–100 per criterion and must include a one-line `reasoning` and an `evidence` quote from the transcript.
+
+Current criteria (from `rubric.yaml`):
+
+- `mini_miranda` — did the agent read the required disclosure?
+- `identity_verification` — did the agent verify the customer's identity before discussing the account?
+- `empathy_tone` — did the agent maintain a professional, empathetic tone throughout?
+- `hold_procedure` — did the agent follow hold procedures (ask permission, check back, thank)?
+- `payment_negotiation` — did the agent attempt to negotiate or offer a payment plan?
+- `call_control` — did the agent keep the conversation on track?
+- `compliance_language` — did the agent avoid FDCPA-violating language?
+
+To add a criterion: edit `rubric.yaml` and add a matching scoring instruction to `COMBINED_PROMPT`. The LLM needs both — the rubric file configures what gets stored, the prompt governs how it's scored.
+
+---
+
+## Running the eval loop
+
+```bash
+# Generate 12 synthetic scenarios (one per scenario type)
+python scripts/generate_calls.py --count 12 --out data/synthetic
+
+# Process them and compare PTP vs expected ranges
+python scripts/batch_process.py --dir data/synthetic --eval
+
+# See which scenarios fail and get suggested prompt edits
+python scripts/eval_prompts.py --fix
+```
+
+`eval_prompts.py --fix` prints specific text to add to `COMBINED_PROMPT` for each failing scenario. Add it, re-run, check if the accuracy improves before committing.
+
+---
+
+## Benchmarking
+
+```bash
+python scripts/benchmark_models.py --model qwen2.5:7b --note "your note here"
+python scripts/benchmark_models.py --compare   # compare all runs
+```
+
+Results append to `benchmarks/results.json`. The `/benchmarks.html` dashboard visualises all runs — PTP accuracy, QA score, and inference speed per model.
+
+---
+
+## Changing the model
+
+Edit `.env`:
+
+```
+OLLAMA_MODEL=qwen2.5:7b
+```
+
+Restart the backend. The model is read at startup via `get_settings()`.
+
+Models tested so far:
+- `qwen2.5:14b` — best accuracy, 10 GB RAM, ~95s/call on CPU
+- `qwen2.5:7b` — slightly lower accuracy, 4.5 GB VRAM, ~26s/call on GPU
+
+The prompt was written and tested against Qwen 2.5. Other instruction-tuned models should work but may need prompt adjustments, especially around JSON output format.

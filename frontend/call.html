@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Call Detail — CallQA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function() {
+      var t = localStorage.getItem('qa-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <div class="sidebar-logo-name">CallQA</div>
+        <div class="sidebar-logo-sub">Banking Edition</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Monitor</div>
+      <a href="index.html">
+        <i data-lucide="layout-dashboard"></i>
+        Dashboard
+      </a>
+      <a href="upload.html">
+        <i data-lucide="upload"></i>
+        Upload Calls
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Review</div>
+      <a href="index.html#calls" class="active">
+        <i data-lucide="phone-call"></i>
+        All Calls
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" id="iconSun"></i>
+        <i data-lucide="moon" id="iconMoon"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Back + header -->
+    <div class="page-header">
+      <div>
+        <a href="index.html" class="btn btn-ghost btn-sm" style="margin-bottom: var(--space-3); display: inline-flex; align-items: center; gap: 5px;">
+          <i data-lucide="arrow-left" style="width:12px;height:12px"></i>
+          Back to dashboard
+        </a>
+        <h1 id="callTitle" style="font-size: var(--text-xl); font-weight: 600; margin: 0 0 4px 0;">Loading…</h1>
+        <div class="page-header-sub" id="callMeta" style="font-size: var(--text-sm); color: var(--color-muted)"></div>
+      </div>
+      <div style="display: flex; gap: var(--space-2); align-items: flex-start; flex-wrap: wrap;">
+        <a id="exportCsv"        href="#" class="btn btn-sm btn-ghost">CSV</a>
+        <a id="exportTranscript" href="#" class="btn btn-sm btn-ghost">Transcript</a>
+      </div>
+    </div>
+
+    <!-- Score + meta row -->
+    <div class="kpi-row" id="scoreRow" style="display:none; margin-bottom: var(--space-5)">
+      <div class="kpi-tile">
+        <div class="kpi-label">QA score</div>
+        <div class="kpi-value" id="overallScore" style="color: var(--color-accent)">—</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">CSAT prediction</div>
+        <div class="kpi-value" id="csatScore">—</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Propensity to pay</div>
+        <div class="kpi-value" id="ptpScore">—</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Non-payment reason</div>
+        <div class="kpi-value kpi-value--sm" id="nonPayReason">—</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Complaint category</div>
+        <div class="kpi-value kpi-value--sm" id="complaintCat">—</div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="card" id="summaryCard" style="margin-bottom: var(--space-5)">
+      <div class="card-header">
+        <span class="card-title">Call summary</span>
+      </div>
+      <div class="card-body" style="padding: var(--space-4)">
+        <p id="callSummary" style="font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.65; margin: 0;"></p>
+      </div>
+    </div>
+
+    <!-- Missed + Suggestions -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5);" id="missedSuggestGrid">
+      <div class="card">
+        <div class="card-header"><span class="card-title">What agent missed</span></div>
+        <div class="card-body" style="padding: var(--space-4)">
+          <ul class="action-list" id="missedList" style="margin:0; padding:0; list-style:none;">
+            <li class="empty-state-inline">Nothing missed — good call</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Suggested actions</span></div>
+        <div class="card-body" style="padding: var(--space-4)">
+          <ul class="action-list" id="suggestionList" style="margin:0; padding:0; list-style:none;">
+            <li class="empty-state-inline">No suggestions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transcript + Scorecard -->
+    <div class="call-layout">
+
+      <!-- Transcript -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Transcript</span>
+          <div style="display: flex; gap: var(--space-4); align-items: center;">
+            <span class="legend-dot" style="--dot-color: var(--color-accent)">Agent</span>
+            <span class="legend-dot" style="--dot-color: var(--color-cool)">Customer</span>
+          </div>
+        </div>
+        <div id="transcriptContainer" style="max-height: 640px; overflow-y: auto;">
+          <div class="empty-state" style="padding: var(--space-10)">
+            <p>Loading transcript…</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-5);">
+
+        <!-- QA Scorecard -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">QA scorecard</span>
+            <span id="overallScoreMini" style="font-size: var(--text-lg); font-weight: 600; color: var(--color-accent); letter-spacing: -0.03em;">—</span>
+          </div>
+          <div id="scorecardContainer">
+            <div class="empty-state" style="padding: var(--space-6)"><p>Loading…</p></div>
+          </div>
+        </div>
+
+        <!-- Talk time donut -->
+        <div class="card">
+          <div class="card-header"><span class="card-title">Talk time ratio</span></div>
+          <div class="card-body" style="padding: var(--space-4);">
+            <div id="chartTalkTime" style="height: 180px;"></div>
+          </div>
+        </div>
+
+        <!-- Flagged moments -->
+        <div class="card" id="flagsCard" style="display:none;">
+          <div class="card-header">
+            <span class="card-title">Flagged moments</span>
+            <i data-lucide="alert-triangle" style="width:14px;height:14px;color:var(--color-warn);"></i>
+          </div>
+          <div id="flagsContainer"></div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="js/call.js"></script>
+</body>
+</html>

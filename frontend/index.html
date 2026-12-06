@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CallQA — Banking Edition</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Dashboard page extras */
+    .charts-row { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+    .charts-row.--2col { grid-template-columns: 2fr 1fr; }
+    .charts-row.--3col { grid-template-columns: 1fr 1fr 1fr; }
+    .apx-container { height: 240px; }
+    .apx-container.--tall { height: 280px; }
+    .section-gap { margin-bottom: var(--space-5); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .kpi-tile {
+      background: var(--color-paper);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-5);
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-muted);
+      margin-bottom: var(--space-3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-ink);
+    }
+    .kpi-value.--accent { color: var(--color-accent); }
+    .kpi-value.--ok     { color: var(--color-ok); }
+    .kpi-value.--warm   { color: var(--color-warm); }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--color-muted);
+      margin-top: var(--space-2);
+      font-family: var(--font-mono);
+    }
+
+    .calls-search-row {
+      display: flex;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      border-bottom: var(--rule-hair);
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--color-paper-2);
+    }
+    .search-input-wrap { position: relative; flex: 1; min-width: 180px; max-width: 260px; }
+    .search-input-wrap svg {
+      position: absolute; left: 10px; top: 50%;
+      transform: translateY(-50%);
+      width: 13px; height: 13px;
+      color: var(--color-muted);
+      pointer-events: none;
+    }
+    .search-input-wrap .form-input { padding-left: 32px; width: 100%; }
+    .calls-table-wrap { overflow-x: auto; }
+    .calls-table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    .calls-table th {
+      font-size: 11px; font-weight: 500; color: var(--color-muted);
+      text-align: left; padding: var(--space-2) var(--space-4);
+      border-bottom: var(--rule-hair); white-space: nowrap;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: var(--color-paper-2);
+    }
+    .calls-table td {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      border-bottom: var(--rule-hair);
+      color: var(--color-ink-2);
+      vertical-align: middle;
+    }
+    .calls-table tr:hover td { background: var(--color-paper-2); }
+    .calls-table tr:last-child td { border-bottom: none; }
+    .inline-score { display: flex; align-items: center; gap: 8px; }
+    .inline-bar { width: 52px; height: 3px; background: var(--color-paper-3); border-radius: 2px; overflow: hidden; }
+    .inline-bar-fill { height: 100%; border-radius: 2px; }
+    .agent-tag { font-weight: 500; color: var(--color-ink); font-size: var(--text-sm); }
+    .customer-tag { font-size: 11px; color: var(--color-muted); }
+    .lb-bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .lb-bar { flex: 1; height: 4px; background: var(--color-paper-3); border-radius: 2px; overflow: hidden; }
+    .lb-bar-fill { height: 100%; border-radius: 2px; }
+
+    .fade-up { opacity: 0; transform: translateY(10px); transition: opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .fade-up.--visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg viewBox="0 0 14 14" fill="none">
+          <rect x="1" y="1" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="8" y="1" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/>
+          <rect x="1" y="8" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/>
+          <rect x="8" y="8" width="5" height="5" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sidebar-logo-name">CallQA</div>
+        <div class="sidebar-logo-sub">Banking Edition</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Monitor</div>
+      <a href="index.html" class="active">
+        <i data-lucide="layout-dashboard" width="14" height="14"></i>
+        Dashboard
+      </a>
+      <a href="upload.html">
+        <i data-lucide="upload-cloud" width="14" height="14"></i>
+        Upload calls
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Review</div>
+      <a href="#calls">
+        <i data-lucide="phone-call" width="14" height="14"></i>
+        All calls
+      </a>
+      <a href="#agents">
+        <i data-lucide="users" width="14" height="14"></i>
+        Agents
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Analytics</div>
+      <a href="#analytics">
+        <i data-lucide="bar-chart-2" width="14" height="14"></i>
+        Collection analytics
+      </a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Research</div>
+      <a href="benchmarks.html">
+        <i data-lucide="flask-conical" width="14" height="14"></i>
+        Model Benchmarks
+      </a>
+    </nav>
+
+    <div class="theme-toggle">
+      <div style="font-size: 11px; color: var(--color-muted)">
+        <span class="live-dot" style="margin-right: 6px"></span>
+        <span id="lastUpdated">—</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+        <i data-lucide="sun" width="13" height="13" id="themeIconSun"></i>
+        <i data-lucide="moon" width="13" height="13" id="themeIconMoon" style="display:none"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="page-header fade-up">
+      <div>
+        <h1>QA Dashboard</h1>
+        <div class="page-header-sub">Debt collection · agent performance · collection analytics</div>
+      </div>
+      <div style="display: flex; gap: var(--space-2)">
+        <a href="upload.html" class="btn btn-primary" style="text-decoration: none; font-size: var(--text-sm)">
+          <i data-lucide="upload" width="13" height="13"></i>
+          Upload calls
+        </a>
+      </div>
+    </div>
+
+    <!-- KPI row -->
+    <div class="kpi-grid fade-up" style="transition-delay: 0.04s">
+      <div class="kpi-tile">
+        <div class="kpi-label">Total calls</div>
+        <div class="kpi-value --accent" id="statTotal">—</div>
+        <div class="kpi-sub" id="statComplete">— complete</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Avg QA score</div>
+        <div class="kpi-value --ok" id="statAvgScore">—</div>
+        <div class="kpi-sub">out of 100</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Avg propensity to pay</div>
+        <div class="kpi-value --warm" id="statAvgPtp">—</div>
+        <div class="kpi-sub">out of 10</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Pending / processing</div>
+        <div class="kpi-value" id="statPending">—</div>
+        <div class="kpi-sub">in queue</div>
+      </div>
+    </div>
+
+    <!-- Charts row 1 -->
+    <div class="charts-row --2col fade-up section-gap" style="transition-delay: 0.08s">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Score trend</span>
+          <span style="font-size: 11px; color: var(--color-muted)">QA · CSAT · 30 days</span>
+        </div>
+        <div style="padding: var(--space-4) var(--space-4) var(--space-3)">
+          <div class="apx-container --tall" id="chartTrend"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Score distribution</span>
+        </div>
+        <div style="padding: var(--space-4) var(--space-4) var(--space-3)">
+          <div class="apx-container --tall" id="chartScoreDist"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row 2 -->
+    <div class="charts-row --3col section-gap fade-up" style="transition-delay: 0.12s" id="analytics">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Non-payment reasons</span></div>
+        <div style="padding: var(--space-4) var(--space-4) var(--space-3)">
+          <div class="apx-container" id="chartNonPayment"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Propensity to pay</span></div>
+        <div style="padding: var(--space-4) var(--space-4) var(--space-3)">
+          <div class="apx-container" id="chartPtp"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Complaint categories</span></div>
+        <div style="padding: var(--space-4) var(--space-4) var(--space-3)">
+          <div class="apx-container" id="chartComplaint"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent leaderboard -->
+    <div class="card section-gap fade-up" style="transition-delay: 0.16s" id="agents">
+      <div class="card-header">
+        <span class="card-title">Agent leaderboard</span>
+        <span style="font-size: 11px; color: var(--color-muted)">ranked by avg QA score</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 36px">#</th>
+            <th>Agent</th>
+            <th>Calls</th>
+            <th style="min-width: 180px">Avg QA</th>
+            <th>CSAT</th>
+            <th>Avg PTP</th>
+            <th>Compliance</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <tr><td colspan="7"><div class="empty-state"><p>Loading…</p></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- All calls -->
+    <div class="card fade-up" style="transition-delay: 0.2s" id="calls">
+      <div class="card-header">
+        <span class="card-title">All calls</span>
+        <span class="chip --status-processing" id="callsLiveBadge" style="display:none">
+          <span class="live-dot"></span> Live
+        </span>
+      </div>
+      <div class="calls-search-row">
+        <div class="search-input-wrap">
+          <i data-lucide="search"></i>
+          <input type="text" id="filterSearch" class="form-input" placeholder="Search agent or customer…">
+        </div>
+        <select id="filterStatus" class="form-input" style="height:30px;padding:0 10px;font-size:12px;width:140px">
+          <option value="">All statuses</option>
+          <option value="complete">Complete</option>
+          <option value="processing">Processing</option>
+          <option value="pending">Pending</option>
+          <option value="failed">Failed</option>
+        </select>
+        <select id="filterMinScore" class="form-input" style="height:30px;padding:0 10px;font-size:12px;width:150px">
+          <option value="">Any score</option>
+          <option value="80">≥ 80 good</option>
+          <option value="60">≥ 60 acceptable</option>
+          <option value="0">Below 60 at risk</option>
+        </select>
+        <button class="btn btn-sm" id="applyFilters">
+          <i data-lucide="filter" width="12" height="12"></i> Filter
+        </button>
+        <button class="btn btn-sm btn-ghost" id="clearFilters">Clear</button>
+      </div>
+      <div class="calls-table-wrap">
+        <table class="calls-table">
+          <thead>
+            <tr>
+              <th>File / Customer</th>
+              <th>Agent</th>
+              <th>QA Score</th>
+              <th>CSAT</th>
+              <th>PTP</th>
+              <th>Non-payment reason</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="callsBody">
+            <tr><td colspan="9"><div class="empty-state"><p>Loading calls…</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button class="btn btn-sm" id="prevPage" disabled>
+          <i data-lucide="chevron-left" width="12" height="12"></i>
+        </button>
+        <span id="paginationInfo" style="font-family: var(--font-mono); font-size: 12px">—</span>
+        <button class="btn btn-sm" id="nextPage">
+          <i data-lucide="chevron-right" width="12" height="12"></i>
+        </button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.8.0/countUp.umd.min.js"></script>
+<script>
+  // Theme toggle — runs before dashboard.js to avoid flash
+  (function() {
+    const saved = localStorage.getItem('qa-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Benchmarks — CallQA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function() {
+      var t = localStorage.getItem('qa-theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="currentColor"/><rect x="9" y="2" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/><rect x="2" y="9" width="5" height="5" rx="1" fill="currentColor" opacity=".5"/><rect x="9" y="9" width="5" height="5" rx="1" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <div class="sidebar-logo-name">CallQA</div>
+        <div class="sidebar-logo-sub">Banking Edition</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Monitor</div>
+      <a href="index.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+      <a href="upload.html"><i data-lucide="upload"></i>Upload Calls</a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Review</div>
+      <a href="index.html#calls"><i data-lucide="phone-call"></i>All Calls</a>
+      <div class="sidebar-section" style="margin-top: var(--space-4)">Research</div>
+      <a href="benchmarks.html" class="active"><i data-lucide="bar-chart-2"></i>Model Benchmarks</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" id="iconSun"></i>
+        <i data-lucide="moon" id="iconMoon"></i>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <div class="page-header">
+      <div>
+        <h1 style="font-size: var(--text-xl); font-weight: 600; margin: 0 0 4px 0;">Model Benchmarks</h1>
+        <p style="font-size: var(--text-sm); color: var(--color-muted); margin: 0;">
+          PTP accuracy, QA score consistency, and inference speed across tested models.
+          Run <code style="font-family: var(--font-mono); font-size: 11px; background: var(--color-paper-2); padding: 1px 5px; border-radius: 3px;">python scripts/benchmark_models.py --model &lt;name&gt;</code> to add a run.
+        </p>
+      </div>
+      <button class="btn btn-sm btn-ghost" onclick="loadData()" style="display:flex;align-items:center;gap:5px;">
+        <i data-lucide="refresh-cw" style="width:12px;height:12px"></i> Refresh
+      </button>
+    </div>
+
+    <!-- Summary KPI row -->
+    <div id="kpiRow" class="kpi-row" style="margin-bottom: var(--space-5);"></div>
+
+    <!-- Main charts row -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5);">
+      <div class="card">
+        <div class="card-header"><span class="card-title">PTP accuracy by model</span><span style="font-size:var(--text-xs);color:var(--color-muted);">% calls within expected range</span></div>
+        <div class="card-body" style="padding: var(--space-4);">
+          <div id="chartAccuracy" style="height: 260px;"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Avg inference time</span><span style="font-size:var(--text-xs);color:var(--color-muted);">seconds per call</span></div>
+        <div class="card-body" style="padding: var(--space-4);">
+          <div id="chartSpeed" style="height: 260px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Per-scenario heatmap -->
+    <div class="card" style="margin-bottom: var(--space-5);">
+      <div class="card-header">
+        <span class="card-title">Per-scenario accuracy heatmap</span>
+        <span style="font-size:var(--text-xs);color:var(--color-muted);">green = PTP in range, red = miss</span>
+      </div>
+      <div class="card-body" style="padding: var(--space-4); overflow-x: auto;">
+        <div id="heatmap"></div>
+      </div>
+    </div>
+
+    <!-- Score consistency chart -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5);">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Avg QA score by model</span></div>
+        <div class="card-body" style="padding: var(--space-4);">
+          <div id="chartScore" style="height: 240px;"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Speed vs accuracy tradeoff</span></div>
+        <div class="card-body" style="padding: var(--space-4);">
+          <div id="chartTradeoff" style="height: 240px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Runs table -->
+    <div class="card">
+      <div class="card-header"><span class="card-title">All benchmark runs</span></div>
+      <div style="overflow-x: auto;">
+        <table class="data-table" id="runsTable">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Date</th>
+              <th>Calls</th>
+              <th>PTP accuracy</th>
+              <th>Avg score</th>
+              <th>Avg time</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody id="runsBody">
+            <tr><td colspan="7" class="empty-state" style="padding: var(--space-6); text-align:center;">No benchmark runs yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+// ── Theme ─────────────────────────────────────────────────────────────────────
+function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('qa-theme', t);
+  syncIcons();
+  loadData();
+}
+function syncIcons() {
+  document.getElementById('iconSun').style.display  = isDark() ? 'none' : '';
+  document.getElementById('iconMoon').style.display = isDark() ? '' : 'none';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  syncIcons();
+  document.getElementById('themeToggle').addEventListener('click', () => applyTheme(isDark() ? 'light' : 'dark'));
+  loadData();
+});
+
+// ── Charts registry ───────────────────────────────────────────────────────────
+const _charts = {};
+function mount(id, opts) {
+  if (_charts[id]) { _charts[id].destroy(); }
+  _charts[id] = new ApexCharts(document.getElementById(id), opts);
+  _charts[id].render();
+}
+
+// ── Palette ───────────────────────────────────────────────────────────────────
+function pal() {
+  const dark = isDark();
+  return {
+    bg:     dark ? '#111115' : '#ffffff',
+    text:   dark ? '#a1a1aa' : '#71717a',
+    border: dark ? '#27272a' : '#e4e4e7',
+    mode:   dark ? 'dark' : 'light',
+    ok:     dark ? '#34d399' : '#16a34a',
+    warn:   dark ? '#fbbf24' : '#d97706',
+    bad:    dark ? '#f87171' : '#dc2626',
+    accent: dark ? '#7c8bff' : '#4f5ef7',
+    series: ['#4f5ef7','#16a34a','#d97706','#dc2626','#8b5cf6','#0ea5e9'],
+  };
+}
+function apexBase() {
+  const p = pal();
+  return {
+    chart: { background: p.bg, toolbar: { show: false }, fontFamily: 'Inter, sans-serif', fontSize: '12px' },
+    theme: { mode: p.mode },
+    grid:  { borderColor: p.border, strokeDashArray: 3 },
+    xaxis: { labels: { style: { colors: p.text } }, axisBorder: { show: false } },
+    yaxis: { labels: { style: { colors: p.text } } },
+    tooltip: { theme: p.mode },
+    dataLabels: { enabled: false },
+  };
+}
+
+// ── Main load ─────────────────────────────────────────────────────────────────
+async function loadData() {
+  const res = await fetch('/api/benchmarks');
+  const data = await res.json();
+  const runs = data.runs || [];
+
+  if (!runs.length) return;
+
+  renderKpis(runs);
+  renderAccuracyChart(runs);
+  renderSpeedChart(runs);
+  renderScoreChart(runs);
+  renderTradeoffChart(runs);
+  renderHeatmap(runs);
+  renderTable(runs);
+}
+
+function renderKpis(runs) {
+  const best = runs.reduce((a, b) => a.ptp_accuracy > b.ptp_accuracy ? a : b);
+  const fastest = runs.reduce((a, b) => a.avg_time_s < b.avg_time_s ? a : b);
+  const latest = runs[runs.length - 1];
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi-tile">
+      <div class="kpi-label">Models tested</div>
+      <div class="kpi-value" style="color:var(--color-accent)">${new Set(runs.map(r=>r.model)).size}</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Best PTP accuracy</div>
+      <div class="kpi-value" style="color:var(--color-ok)">${best.ptp_accuracy}%</div>
+      <div style="font-size:11px;color:var(--color-muted);margin-top:4px">${best.model}</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Fastest model</div>
+      <div class="kpi-value" style="color:var(--color-warn)">${fastest.avg_time_s}s</div>
+      <div style="font-size:11px;color:var(--color-muted);margin-top:4px">${fastest.model}</div>
+    </div>
+    <div class="kpi-tile">
+      <div class="kpi-label">Latest run</div>
+      <div class="kpi-value kpi-value--sm">${latest.model}</div>
+      <div style="font-size:11px;color:var(--color-muted);margin-top:4px">${latest.timestamp.slice(0,10)}</div>
+    </div>
+  `;
+}
+
+function renderAccuracyChart(runs) {
+  const p = pal();
+  const labels = runs.map(r => r.model.replace(':', '\n'));
+  const values = runs.map(r => r.ptp_accuracy);
+  mount('chartAccuracy', {
+    ...apexBase(),
+    chart: { ...apexBase().chart, type: 'bar', height: 260 },
+    series: [{ name: 'PTP accuracy %', data: values }],
+    xaxis: { categories: labels, labels: { style: { colors: p.text }, rotate: -20 } },
+    yaxis: { min: 0, max: 100, labels: { style: { colors: p.text }, formatter: v => v + '%' } },
+    colors: values.map(v => v >= 70 ? p.ok : v >= 50 ? p.warn : p.bad),
+    plotOptions: { bar: { borderRadius: 4, columnWidth: '55%', distributed: true } },
+    legend: { show: false },
+    tooltip: { y: { formatter: v => v + '%' } },
+  });
+}
+
+function renderSpeedChart(runs) {
+  const p = pal();
+  mount('chartSpeed', {
+    ...apexBase(),
+    chart: { ...apexBase().chart, type: 'bar', height: 260 },
+    series: [{ name: 'Avg time (s)', data: runs.map(r => r.avg_time_s) }],
+    xaxis: { categories: runs.map(r => r.model.replace(':', '\n')), labels: { style: { colors: p.text }, rotate: -20 } },
+    yaxis: { labels: { style: { colors: p.text }, formatter: v => v + 's' } },
+    colors: [p.accent],
+    plotOptions: { bar: { borderRadius: 4, columnWidth: '55%' } },
+    tooltip: { y: { formatter: v => v + 's' } },
+  });
+}
+
+function renderScoreChart(runs) {
+  const p = pal();
+  mount('chartScore', {
+    ...apexBase(),
+    chart: { ...apexBase().chart, type: 'bar', height: 240 },
+    series: [{ name: 'Avg QA score', data: runs.map(r => r.avg_score) }],
+    xaxis: { categories: runs.map(r => r.model.replace(':', '\n')), labels: { style: { colors: p.text }, rotate: -20 } },
+    yaxis: { min: 0, max: 100, labels: { style: { colors: p.text } } },
+    colors: [p.accent],
+    plotOptions: { bar: { borderRadius: 4, columnWidth: '55%' } },
+  });
+}
+
+function renderTradeoffChart(runs) {
+  const p = pal();
+  mount('chartTradeoff', {
+    ...apexBase(),
+    chart: { ...apexBase().chart, type: 'scatter', height: 240 },
+    series: [{
+      name: 'Models',
+      data: runs.map(r => ({ x: r.avg_time_s, y: r.ptp_accuracy, label: r.model })),
+    }],
+    xaxis: { title: { text: 'Avg time (s)', style: { color: p.text } }, labels: { style: { colors: p.text }, formatter: v => v + 's' } },
+    yaxis: { title: { text: 'PTP accuracy %', style: { color: p.text } }, min: 0, max: 100, labels: { style: { colors: p.text }, formatter: v => v + '%' } },
+    colors: [p.accent],
+    markers: { size: 8 },
+    tooltip: {
+      custom: ({ series, seriesIndex, dataPointIndex, w }) => {
+        const d = w.config.series[0].data[dataPointIndex];
+        return `<div style="padding:8px 10px;font-size:12px"><b>${d.label}</b><br>${d.x}s · ${d.y}% PTP</div>`;
+      }
+    },
+    annotations: {
+      xaxis: [{ x: runs.reduce((a,b)=>a.avg_time_s<b.avg_time_s?a:b).avg_time_s }],
+    }
+  });
+}
+
+function renderHeatmap(runs) {
+  const scenarios = [
+    'ptp_made','ptp_broken','hardship','dispute','already_paid',
+    'wrong_person','aggressive','poor_agent','great_agent',
+    'identity_fraud','escalation','foreign_language',
+  ];
+
+  // Build lookup: model -> scenario -> bool (in range)
+  const lookup = {};
+  for (const run of runs) {
+    lookup[run.model] = {};
+    for (const s of (run.per_scenario || [])) {
+      if (s.ptp_in_range != null) lookup[run.model][s.scenario] = s.ptp_in_range;
+    }
+  }
+
+  const models = runs.map(r => r.model);
+  if (!models.length) return;
+
+  const p = pal();
+  const headerRow = `<tr><th style="text-align:left;padding:6px 10px;font-size:11px;color:${p.text}">Scenario</th>${models.map(m=>`<th style="padding:6px 10px;font-size:11px;color:${p.text};font-weight:500">${m}</th>`).join('')}</tr>`;
+  const dataRows = scenarios.map(scenario => {
+    const cells = models.map(m => {
+      const val = lookup[m]?.[scenario];
+      if (val === undefined) return `<td style="padding:5px 10px;text-align:center;font-size:11px;color:${p.text}">—</td>`;
+      const bg = val ? (p.mode==='dark' ? 'rgba(52,211,153,0.18)' : 'rgba(22,163,74,0.12)') : (p.mode==='dark' ? 'rgba(248,113,113,0.18)' : 'rgba(220,38,38,0.1)');
+      const col = val ? p.ok : p.bad;
+      return `<td style="padding:5px 10px;text-align:center;background:${bg};color:${col};font-weight:600;font-size:12px">${val ? 'PASS' : 'FAIL'}</td>`;
+    }).join('');
+    return `<tr><td style="padding:5px 10px;font-size:12px;color:${p.text};white-space:nowrap">${scenario.replace(/_/g,' ')}</td>${cells}</tr>`;
+  }).join('');
+
+  document.getElementById('heatmap').innerHTML = `
+    <table style="border-collapse:collapse;width:100%;min-width:500px">
+      <thead>${headerRow}</thead>
+      <tbody>${dataRows}</tbody>
+    </table>`;
+}
+
+function renderTable(runs) {
+  const p = pal();
+  document.getElementById('runsBody').innerHTML = [...runs].reverse().map(r => {
+    const accColor = r.ptp_accuracy >= 70 ? 'var(--color-ok)' : r.ptp_accuracy >= 50 ? 'var(--color-warn)' : 'var(--color-bad)';
+    return `<tr>
+      <td style="font-weight:500;font-family:var(--font-mono);font-size:12px">${r.model}</td>
+      <td>${r.timestamp.slice(0,10)}</td>
+      <td>${r.n_complete}/${r.n_calls}</td>
+      <td style="color:${accColor};font-weight:600">${r.ptp_accuracy}%</td>
+      <td>${r.avg_score}</td>
+      <td>${r.avg_time_s}s</td>
+      <td style="color:var(--color-muted);font-size:12px">${r.note || '—'}</td>
+    </tr>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
