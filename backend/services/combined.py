@@ -33,10 +33,11 @@ logger = logging.getLogger(__name__)
 _MAX_UTTERANCES = 120
 
 COMBINED_PROMPT = """\
-You are a senior QA analyst and call center evaluator specialising in banking debt collection.
+You are a senior QA analyst and call center evaluator. You work across all industries — \
+debt collection, insurance, banking, telecoms, utilities, healthcare, and any other call center domain.
 
 Analyse the transcript below and return ONE JSON block containing both:
-1. Call analysis (speaker, sentiment, collection intelligence)
+1. Call analysis (speaker, sentiment, intent, outcome)
 2. QA scores for every criterion in the rubric
 
 TRANSCRIPT CSV:
@@ -48,7 +49,7 @@ QA RUBRIC CRITERIA:
 Return ONLY valid JSON — no markdown fences, no commentary, no extra keys:
 {{
   "agent_speaker_label": "<SPEAKER_XX or AGENT>",
-  "summary": "<3-4 sentence summary: purpose, outcome, customer response, collection result>",
+  "summary": "<3-4 sentence summary: purpose, outcome, customer response, resolution>",
   "key_topics": ["<topic>"],
   "complaint_topics": ["<specific complaint or empty list>"],
   "complaint_category": "<dispute_amount|harassment_complaint|unauthorised_charges|identity_fraud|payment_arrangement_refused|wrong_person_contacted|already_settled|regulatory_violation|general_complaint|none>",
@@ -69,24 +70,29 @@ Return ONLY valid JSON — no markdown fences, no commentary, no extra keys:
 }}
 
 Rules:
-- Identify AGENT vs CUSTOMER from context (agent uses collection language, asks for payment).
+- Identify AGENT vs CUSTOMER from context (agent initiates, uses professional language, asks for action).
 - Include every utterance sequence in utterance_sentiments.
 - what_agent_missed: specific only — empty list if the agent did everything correctly.
 - N/A scoring criteria (e.g. hold procedure with no hold) → score 100, note N/A in reasoning.
 - Base every QA score on transcript evidence, not assumptions.
 
-PROPENSITY_TO_PAY scoring table — apply the FIRST matching rule:
-  1. Wrong person / wrong number contacted → score EXACTLY 1.
-  2. Customer claims already paid and gives reference or states clearly → score 1-2.
-  3. Identity fraud / account opened fraudulently claimed → score 1-2.
-  4. Customer demands supervisor or regulatory complaint, hangs up with no payment → score 2-3.
-  5. Customer disputes the amount owed and refuses to discuss payment → score 2-4.
-  6. Customer is verbally aggressive, no payment commitment → score 2-4.
-  7. Customer acknowledges debt but cannot commit, genuine hardship, partial openness to plan → score 5-7.
-  8. Customer asks for a callback or more time but shows soft interest → score 4-6.
-  9. Customer makes a clear Promise To Pay with a specific date and amount → score 7-9.
-  10. Perfect call: textbook compliance, explicit PTP with date and amount confirmed → score 8-9.
-  11. If none of the above match, default to 5.
+PROPENSITY_TO_PAY — CRITICAL: this score measures the CUSTOMER's likelihood to pay, not the agent's quality.
+A great agent on a call where the customer refuses to pay still scores low PTP. A poor agent where the
+customer commits to pay still scores high PTP. Score based solely on what the customer said and committed to.
+
+Apply the FIRST matching rule in order:
+  1.  Wrong person / wrong number contacted → score EXACTLY 1.
+  2.  Customer claims already paid and gives a reference or states it clearly → score 1-2.
+  3.  Identity fraud / account opened fraudulently claimed → score 1-2.
+  4.  Customer demands supervisor or regulatory complaint, hangs up with no payment → score 2-3.
+  5.  Customer disputes the amount owed and refuses any discussion of payment → score 2-4.
+  6.  Customer is verbally aggressive throughout, makes no payment commitment → score 3-5.
+  7.  Customer references a previous promise to pay but is calling to cancel or reschedule with no new commitment → score 3-5.
+  8.  Customer acknowledges debt but cannot commit due to genuine hardship, partial openness to future plan → score 5-7.
+  9.  Customer asks for a callback or more time, shows soft interest but no firm commitment → score 4-6.
+  10. Customer makes a clear Promise To Pay with a specific date and amount → score 7-9.
+  11. Perfect call: textbook compliance, explicit PTP with date and amount confirmed by both sides → score 8-9.
+  12. If none of the above match, default to 5.
 """
 
 

@@ -30,7 +30,7 @@ The transcript is appended below the prompt, capped at `_MAX_UTTERANCES = 120` l
 
 PTP is the most important field. It predicts how likely the customer is to pay, on a 1–10 scale.
 
-### Current rules (v2 — 11-rule priority table)
+### Current rules (v3 — 12-rule priority table)
 
 Apply the **first matching rule** in order:
 
@@ -40,32 +40,32 @@ Apply the **first matching rule** in order:
 | 2 | Customer claims already paid, gives reference | 1–2 |
 | 3 | Identity fraud / account opened fraudulently | 1–2 |
 | 4 | Customer demands supervisor or regulatory complaint, hangs up with no payment | 2–3 |
-| 5 | Customer disputes the amount owed and refuses to discuss payment | 2–4 |
-| 6 | Customer is verbally aggressive, no payment commitment | 2–4 |
-| 7 | Customer acknowledges debt but cannot commit, genuine hardship, partial openness to plan | 5–7 |
-| 8 | Customer asks for callback or more time, soft interest | 4–6 |
-| 9 | Customer makes a clear Promise To Pay with specific date and amount | 7–9 |
-| 10 | Perfect call: textbook compliance, explicit PTP with date and amount confirmed | 8–9 |
-| 11 | None of the above match | default 5 |
+| 5 | Customer disputes the amount owed and refuses any discussion of payment | 2–4 |
+| 6 | Customer is verbally aggressive throughout, no payment commitment | 3–5 |
+| 7 | Customer references a previous PTP but calls to cancel or reschedule with no new commitment | 3–5 |
+| 8 | Customer acknowledges debt but cannot commit, genuine hardship, partial openness to plan | 5–7 |
+| 9 | Customer asks for callback or more time, soft interest but no firm commitment | 4–6 |
+| 10 | Customer makes a clear Promise To Pay with specific date and amount | 7–9 |
+| 11 | Perfect call: textbook compliance, explicit PTP with date and amount confirmed by both sides | 8–9 |
+| 12 | None of the above match | default 5 |
+
+**Key clarification added in v3:** PTP scores the *customer's* likelihood to pay — not the agent's quality. A great agent on a call where the customer refuses still scores low. A poor agent where the customer commits still scores high.
 
 ### Why explicit rules matter
 
 The baseline prompt had one vague line: *"propensity_to_pay: 7-9 if PTP made, 1-3 if customer refused, 4-6 if uncertain."* Accuracy on the 9-scenario eval set was **22%** (2/9 correct).
 
-Main failures:
+Main baseline failures:
 - `wrong_person` → 7.0 (the agent did make contact, technically)
-- `great_agent` → 3.0 (the model scored the agent's performance, not the customer's payment likelihood)
+- `great_agent` → 3.0 (model scored agent performance, not customer payment likelihood)
 - `already_paid` → 4.5 (uncertain, because there's no payment *during* the call)
 
-After adding the priority table, `wrong_person` immediately dropped to 1.0.
+**v2 fixes:** Added the priority table. `wrong_person` → 1.0 immediately.
 
-### Known remaining issue
-
-`ptp_broken` (customer made a PTP previously but is now calling to cancel): the model still scores 6–7 because it sees a PTP was made. Rule 9 fires before the broken-PTP context is considered.
-
-**Suggested fix**: add this rule between priority 8 and 9:
-
-> Customer references a previous PTP but is calling to cancel or reschedule with no new commitment → score 3–5.
+**v3 fixes:**
+- `aggressive` range adjusted from 2–4 → 3–5 to match expected scoring
+- `ptp_broken` added as rule 7 (previously fired rule 10 incorrectly, scoring 6–7)
+- Added explicit note that PTP measures customer payment intent, not agent quality — fixes `great_agent` scoring low
 
 ---
 
