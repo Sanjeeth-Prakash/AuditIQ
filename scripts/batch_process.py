@@ -98,8 +98,11 @@ def process_dir(directory: Path, audio_mode: bool = False, eval_mode: bool = Fal
                 print(f"FAILED — no call_id in response")
                 continue
 
-            # Wait up to 600s; sequential so the CPU does not queue more than 1 job at a time
-            call_data = wait_for_call(call_id, timeout=1200)
+            # Scale timeout: 4× realtime + 120s base (CPU transcription + LLM inference)
+            # Falls back to 600s when duration is unknown (e.g. older API without normalizer)
+            duration_s = upload_resp.get("duration_seconds") or 0.0
+            timeout = max(300, int(duration_s * 4) + 120) if duration_s > 0 else 600
+            call_data = wait_for_call(call_id, timeout=timeout)
 
             if call_data["status"] == "complete":
                 analysis = call_data.get("analysis") or {}

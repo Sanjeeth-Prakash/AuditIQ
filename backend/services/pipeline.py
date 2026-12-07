@@ -127,7 +127,8 @@ def run_pipeline(
             step("diarizing", 60, "Skipping diarization (no HF token or pasted transcript)")
 
         # ── 3 + 4. Combined AI analysis + QA scoring (single LLM call) ───────
-        step("analyzing", 62, "Running AI analysis + QA scoring in one call — ~90s on CPU…")
+        dur_hint = f"{int(duration)}s audio — " if duration > 0 else ""
+        step("analyzing", 62, f"Running AI analysis + QA scoring ({dur_hint}~90s on CPU)…")
 
         stop_hb = threading.Event()
         hb_thread = threading.Thread(target=_heartbeat, args=(job_id, stop_hb, 65), daemon=True)

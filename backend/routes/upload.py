@@ -13,12 +13,15 @@ from sqlalchemy.orm import Session
 from ..config import get_settings
 from ..database import get_db
 from ..models.schemas import Call, CallBatch, CustomerMetadata
+from ..services.audio_normalizer import normalize_audio
 from ..services.pipeline import init_job, run_pipeline
 
 router = APIRouter(prefix="/api", tags=["upload"])
 settings = get_settings()
 
-ALLOWED_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".flac", ".webm"}
+# Broad allow-list — normalizer corrects wrong extensions and decodes unsupported containers
+ALLOWED_EXTENSIONS = {".mp3", ".wav", ".m4a", ".ogg", ".flac", ".webm",
+                      ".aac", ".amr", ".3gp", ".mp4", ".mov", ".wma", ".opus"}
 
 # Expected metadata CSV columns (case-insensitive, extras ignored)
 METADATA_COLUMNS = {
@@ -49,12 +52,17 @@ async def upload_audio(
     with open(save_path, "wb") as f_out:
         f_out.write(contents)
 
+    # Detect real format, fix extension if wrong, decode unsupported containers
+    save_path, duration = normalize_audio(save_path)
+    filename = os.path.basename(save_path)
+
     call = Call(
         filename=filename,
         original_filename=file.filename,
         agent_name=agent_name,
         status="pending",
         source="audio",
+        duration_seconds=duration,
         created_at=datetime.now(timezone.utc),
     )
     db.add(call)
@@ -73,7 +81,7 @@ async def upload_audio(
         db_session_factory=lambda: next(get_db()),
     )
 
-    return {"job_id": job_id, "call_id": call.id}
+    return {"job_id": job_id, "call_id": call.id, "duration_seconds": duration}
 
 
 @router.post("/upload/transcript")
@@ -180,6 +188,10 @@ async def upload_batch(
         with open(save_path, "wb") as f_out:
             f_out.write(contents)
 
+        # Detect real format, fix extension if wrong, decode unsupported containers
+        save_path, duration = normalize_audio(save_path)
+        saved_name = os.path.basename(save_path)
+
         call = Call(
             filename=saved_name,
             original_filename=file.filename,
@@ -187,6 +199,7 @@ async def upload_batch(
             status="pending",
             source="audio",
             batch_id=batch.id,
+            duration_seconds=duration,
             created_at=datetime.now(timezone.utc),
         )
         db.add(call)
@@ -238,6 +251,7 @@ async def upload_batch(
             "filename": file.filename,
             "job_id": job_id,
             "call_id": call.id,
+            "duration_seconds": duration,
             "has_metadata": bool(meta_row),
         })
 
