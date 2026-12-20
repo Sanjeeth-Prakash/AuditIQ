@@ -144,7 +144,7 @@ def _run_claude(prompt: str, api_key: str, model: str) -> str:
 def _run_ollama(prompt: str, base_url: str, model: str) -> str:
     from langchain_ollama import ChatOllama
     from langchain_core.messages import HumanMessage
-    llm = ChatOllama(base_url=base_url, model=model)
+    llm = ChatOllama(base_url=base_url, model=model, num_ctx=8192, format="json")
     return llm.invoke([HumanMessage(content=prompt)]).content
 
 

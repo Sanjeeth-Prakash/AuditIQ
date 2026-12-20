@@ -131,6 +131,8 @@ Analysis and scoring run as a single Ollama call — cutting inference time ~40%
 
 PTP=1.0 fires correctly on wrong number, already paid, FTC "how to stop calls", and outright refusals across every industry. Progress streams to the browser over WebSocket so the UI updates in real time as each stage completes.
 
+> **Note on QA scores of exactly 50.0.** Runs before the scoring fix returned 50.0 whenever the model's criterion ids did not match the rubric (cause: Ollama's default 4096-token context cut the rubric off). The code now uses an 8192 context, matches ids to the rubric, and treats a mismatch as a failure that triggers a retry. PTP values in the tables were unaffected; QA scores of exactly 50.0 in older rows are placeholders and are being re-run.
+
 ---
 
 ## Synthetic eval — v3 prompt accuracy

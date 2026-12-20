@@ -175,7 +175,10 @@ def _build_analysis(data: dict, utterances: list[dict]) -> CallAnalysisResult:
 
 
 def _build_scoring(data: dict, criteria: list[dict]) -> QAScoringResult:
-    score_map = {s["criterion_id"]: s for s in data.get("scores", [])}
+    score_map = {s["criterion_id"]: s for s in data.get("scores", []) if "criterion_id" in s}
+    matched = sum(1 for c in criteria if c["id"] in score_map)
+    if matched * 2 < len(criteria):
+        raise ValueError(f"model returned scores for {matched}/{len(criteria)} rubric criteria")
     result_scores: list[CriterionScoreResult] = []
     total_weighted = total_weight = 0.0
 
@@ -190,7 +193,7 @@ def _build_scoring(data: dict, criteria: list[dict]) -> QAScoringResult:
             score=raw_score,
             weight=float(c["weight"]),
             weighted_score=round(weighted, 2),
-            reasoning=returned.get("reasoning", ""),
+            reasoning=returned.get("reasoning") or "Not scored by the model (default 50 applied)",
             evidence=returned.get("evidence"),
         ))
         total_weighted += weighted
