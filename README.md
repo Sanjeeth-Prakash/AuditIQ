@@ -174,7 +174,7 @@ benchmarks/
   results.json            benchmark history
 
 PROMPTS.md                prompt documentation + PTP scoring rules
-rubric.yaml               QA scoring rubric (edit to customise criteria)
+config/rubric.json        QA scoring rubric (edit to customise criteria)
 ```
 
 ---

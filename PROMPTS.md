@@ -71,7 +71,7 @@ Main baseline failures:
 
 ## QA scoring rubric
 
-Criteria are defined in `rubric.yaml`. Each criterion has an `id`, `name`, `weight`, and description. The LLM scores 0–100 per criterion and must include a one-line `reasoning` and an `evidence` quote from the transcript.
+Criteria are defined in `config/rubric.json`. Each criterion has an `id`, `name`, `weight`, and description. The LLM scores 0–100 per criterion and must include a one-line `reasoning` and an `evidence` quote from the transcript.
 
 Current criteria (from `rubric.yaml`):
 
@@ -83,7 +83,7 @@ Current criteria (from `rubric.yaml`):
 - `call_control` — did the agent keep the conversation on track?
 - `compliance_language` — did the agent avoid FDCPA-violating language?
 
-To add a criterion: edit `rubric.yaml` and add a matching scoring instruction to `COMBINED_PROMPT`. The LLM needs both — the rubric file configures what gets stored, the prompt governs how it's scored.
+To add a criterion: edit `config/rubric.json` and add a matching scoring instruction to `COMBINED_PROMPT`. The LLM needs both — the rubric file configures what gets stored, the prompt governs how it's scored.
 
 ---
 
