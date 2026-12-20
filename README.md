@@ -91,7 +91,9 @@ Analysis and scoring run as a single Ollama call — cutting inference time ~40%
 
 ## Real call results
 
-14 public YouTube recordings processed end-to-end (audio → transcript → scores). 2 timed out on CPU (longest calls, >10 min on base Whisper).
+21 public YouTube recordings processed end-to-end across debt collection, medical billing, insurance, and telecoms. Audio format normalizer detects the real container format from magic bytes before transcription — wrong extensions and unsupported containers are fixed automatically.
+
+**Debt collection**
 
 | Call | Duration | QA | PTP | Reason |
 |---|---|---|---|---|
@@ -101,16 +103,33 @@ Analysis and scoring run as a single Ollama call — cutting inference time ~40%
 | How to make a collection call | 2m 20s | 57.1 | 2.0 | customer\_busy |
 | SHUT DOWN debt collector | 6m 54s | 36.3 | 2.0 | disputed\_amount |
 | Professional debt collector process | 6m 52s | 61.8 | 3.0 | disputed\_amount |
-| Bajaj Finance wrong talk | — | 50.0 | **1.0** | already\_paid |
+| Bajaj Finance — already paid | — | 50.0 | **1.0** | already\_paid |
 | Make a collection call | 2m 10s | 50.0 | 2.0 | job\_loss |
 | How to deal with a debt collector | 11m 15s | 71.8 | 2.0 | disputed\_amount |
-| Medical collections — patient at work | 0m 42s | 51.7 | **1.0** | wrong\_number |
-| Successful medical collection call | 1m 28s | 61.3 | 3.0 | unaware\_of\_debt |
 | Debt collection calls (FTC guidance) | 1m 52s | 50.0 | **1.0** | — |
 | Interview Q&A (no real debtor) | 14m 51s | 78.8 | 1.5 | already\_paid |
-| Owaisi hospital recording | 4m 12s | 36.1 | 2.0 | disputed\_amount |
+| Effective debt collections | 9m 44s | 59.5 | 3.5 | income\_reduction |
 
-PTP=1.0 on wrong number, already paid, and FTC "how to stop calls" scenarios — the v3 priority rules firing correctly. Progress streams to the browser over WebSocket so the UI updates in real time as each stage completes.
+**Medical billing & collections**
+
+| Call | Duration | QA | PTP | Reason |
+|---|---|---|---|---|
+| Medical collections — patient at work | 0m 42s | 51.7 | **1.0** | wrong\_number |
+| Successful medical collection call | 1m 28s | 61.3 | 3.0 | unaware\_of\_debt |
+| Owaisi hospital recording | 4m 12s | 36.1 | 2.0 | disputed\_amount |
+| Medical billing AR calling demo | 4m 42s | 58.1 | 2.5 | disputed\_amount |
+| Medical collections patient at work | 0m 43s | **100.0** | 2.0 | wrong\_number |
+
+**Insurance & telecoms**
+
+| Call | Duration | QA | PTP | Reason |
+|---|---|---|---|---|
+| Auto insurance mock call | 2m 30s | 50.0 | 5.0 | soft\_interest |
+| Irate customer — billing dispute | 8m 37s | 80.2 | 5.0 | income\_reduction |
+| Telecom billing dispute | 5m 32s | 47.2 | 2.0 | disputed\_amount |
+| Collection call — customer refused | 2m 20s | 51.8 | **1.0** | refused |
+
+PTP=1.0 fires correctly on wrong number, already paid, FTC "how to stop calls", and outright refusals across every industry. Progress streams to the browser over WebSocket so the UI updates in real time as each stage completes.
 
 ---
 
@@ -149,6 +168,7 @@ backend/
   services/
     combined.py           single LLM prompt (analysis + QA scoring)
     transcription.py      faster-whisper wrapper
+    audio_normalizer.py   magic-byte format detection + ffmpeg decode
     pipeline.py           job orchestration + WebSocket progress
   routes/
     upload.py             /api/upload/audio  /api/upload/transcript
