@@ -1,0 +1,14 @@
+{
+  "scenario": "dispute",
+  "agent_name": "Rahul Patel",
+  "customer_name": "Emily Brown",
+  "loan_type": "auto loan",
+  "amount_due": 950,
+  "days_past_due": 109,
+  "expected_ptp_range": [
+    2,
+    4
+  ],
+  "expected_outcome": "Dispute raised, escalated to review team",
+  "transcript": "[00:00] Agent: Hello, this is Rahul Patel from First National Recovery Services. Is this Emily Brown?\n[00:05] Customer: Yes, it is. What's this about?\n[00:10] Agent: Ms. Brown, can I just verify your identity, please? Can you provide your date of birth or the last four digits of your Social Security number?\n[00:17] Customer: Um, sure. My date of birth is July 12, 1985.\n[00:25] Agent: Thank you, Emily. I see you have an outstanding balance of $950 on your auto loan, which is now 109 days past due. I understand you're disputing the balance amount.\n[00:35] Customer: Yes, I am. I don't believe the fees were added correctly. There's an extra $100 that shouldn't be there.\n[00:42] Agent: I understand your concerns, Emily. Can you tell me a bit more about why you believe the fees are incorrect?\n[00:50] Customer: Look, I mean, I think there's some kind of mistake. I was late once, but I've been trying to make up for it, and there's no way this amount is right.\n[01:00] Agent: I see. Can you provide more details on which fee you believe is incorrect?\n[01:05] Customer: Well, there's a $50 late fee that shouldn't be there because I made the payment shortly after it was due.\n[01:13] Agent: I see, and there's another $50 fee that you believe shouldn't be there as well?\n[01:18] Customer: Yes, that's right. Plus, there's an extra $100 collection fee that I don't think is correct.\n[01:25] Agent: Alright, Emily. I can see where you're coming from, and I'll need to review this with our team. We can certainly look into this and make sure everything is accurate.\n[01:35] Customer: Thank you. I really appreciate that.\n[01:38] Agent: No problem, Emily. I'll escalate this to our review team. Can I have your mailing address to send over the documentation for review?\n[01:45] Customer: Sure, it's 1234 Elm Street, Springfield, Illinois, 62704.\n[01:54] Agent: Perfect, Emily. I'll send over the documentation for review and someone will be in touch within 5-7 business days.\n[02:01] Customer: Great, thank you. I hope you can sort this out.\n[02:04] Agent: We'll do our best, Emily. If you have any further questions or concerns, feel free to call us back.\n[02:10] Customer: Will do. Thanks again.\n[02:12] Agent: Thank you, Emily. Have a good day.\n[02:14] Customer: You too."
+}

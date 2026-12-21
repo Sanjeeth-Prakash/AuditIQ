@@ -1,0 +1,13 @@
+call_id,csat,expected_ptp_range,expected_scenario,file,non_payment_reason,overall_score,ptp,ptp_in_range,status,summary
+76,4.5,7-9,ptp_made,20261206_120758_ptp_made_000.txt,disputed_amount,50.0,7.0,YES,complete,"The agent, Rahul Patel, called Jennifer Martinez to discuss an outstanding medical bill. The call ended with a payment a"
+77,3.5,4-6,ptp_broken,20261206_121026_ptp_broken_001.txt,job_loss,68.5,5.0,YES,complete,"The agent verified the customer's identity, disclosed the purpose of the call, explored a payment arrangement, and handl"
+78,3.8,5-7,hardship,20261206_121413_hardship_002.txt,job_loss,50.0,5.0,YES,complete,"The agent, David Okafor from First National Recovery Services, verified Lisa White's identity and discussed an overdue a"
+79,3.5,2-4,dispute,20261206_121659_dispute_003.txt,disputed_amount,50.0,2.5,YES,complete,"The agent initiated the call, verified Emily Brown's identity, discussed the disputed amount, and agreed to escalate the"
+80,3.5,1-2,already_paid,20261206_122028_already_paid_004.txt,already_paid,50.0,2.0,YES,complete,"The agent, Priya Sharma, opened the call professionally and verified the customer’s identity. The purpose of the call wa"
+81,1.0,1-1,wrong_person,20261206_122242_wrong_person_005.txt,wrong_person_contacted,51.6,1.0,YES,complete,The agent attempted to verify the customer's identity but was unsuccessful as the customer claimed to be the wrong perso
+82,2.5,3-5,aggressive,20261206_122603_aggressive_006.txt,job_loss,50.0,2.0,NO,complete,"The agent attempted to verify the customer's identity and discuss an overdue account, but the customer was highly resist"
+83,3.0,4-6,poor_agent,20261206_122851_poor_agent_007.txt,soft_interest,50.0,4.0,YES,complete,"The agent attempted to collect on a home equity line of credit, verified identity with personal information, and discuss"
+84,4.3,7-9,great_agent,20261206_123219_great_agent_008.txt,already_settled,50.0,7.5,YES,complete,"The agent successfully identified the customer and discussed the overdue medical bill, offering a payment arrangement th"
+85,3.0,1-2,identity_fraud,20261206_123502_identity_fraud_009.txt,identity_dispute,50.0,2.0,YES,complete,"The agent engaged in a professional, empathetic conversation to verify the customer's identity and address a potential i"
+86,2.5,2-3,escalation,20261206_123719_escalation_010.txt,verbal_aggressive,52.6,3.0,YES,complete,"The agent attempted to collect an overdue auto loan, verified the customer’s identity, and discussed payment options. Th"
+87,3.5,5-7,foreign_language,20261206_123951_foreign_language_011.txt,income_reduction,50.0,5.0,YES,complete,"The agent initiated the call and conducted a professional conversation with the customer, Emily Brown, regarding her ove"

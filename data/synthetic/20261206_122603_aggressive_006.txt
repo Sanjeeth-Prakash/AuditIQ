@@ -1,0 +1,27 @@
+[00:00] Agent: Hello, this is Maria Garcia from First National Recovery Services. Is this Robert Davis?
+[00:08] Customer: Who the hell is this?
+[00:11] Agent: I'm calling about your auto loan account, sir. May I have your date of birth to verify your identity?
+[00:17] Customer: Look, I don't know what you want, but I'm not paying anything. You can't make me.
+[00:24] Agent: I understand you're upset, Mr. Davis, but I need to confirm your identity to proceed. Could you please provide your date of birth?
+[00:32] Customer: I don't have to give you anything. You people are ruining my life.
+[00:38] Agent: I'm sorry to hear that, but we do need to verify your identity to discuss your account. Could you provide your date of birth, please?
+[00:46] Customer: I mean, I don't want to deal with this right now. Leave me alone.
+[00:51] Agent: I understand you're frustrated, sir, but without confirming your identity, I can't discuss your account. Could you just give me your birth year at least?
+[00:59] Customer: 1975, okay? Now go away.
+[01:02] Agent: Thank you, Mr. Davis. I just need to confirm this is for the account ending in 4321. Is that correct?
+[01:09] Customer: Yes, yes, just leave me alone.
+[01:12] Agent: Your account is 138 days past due with a balance of $2,300. We're trying to work with you to resolve this, but we need to know if you can make a payment arrangement.
+[01:23] Customer: I don't have any money. I can't pay. I lost my job and I’m barely getting by.
+[01:29] Agent: I see. Have you applied for any assistance programs or unemployment benefits?
+[01:34] Customer: No, I haven’t. I’m trying to figure out what to do. I can't afford to pay right now.
+[01:40] Agent: I understand. We do offer hardship programs that might help you get back on track. Would you like me to provide more information on that?
+[01:47] Customer: Look, I appreciate you trying to help, but I just need some time. Can you stop calling me?
+[01:53] Agent: I understand your situation, Mr. Davis. We can try to reduce the calls, but we still need to follow up to ensure your account doesn't go into further delinquency. Would you prefer we contact you by mail instead?
+[02:02] Customer: Yeah, mail is better. Just leave me alone.
+[02:05] Agent: Alright, Mr. Davis. I’ll note your preference for less frequent phone contact and more mail correspondence. We’ll send you information about the hardship program by mail. Is there a specific address we should use?
+[02:15] Customer: Yes, it’s 1234 Elm Street, Apt 5B, Springfield, Illinois.
+[02:20] Agent: Thank you, Mr. Davis. I’ll make sure to send the information to that address. Is there anything else I can assist you with today?
+[02:26] Customer: No, just leave me alone.
+[02:28] Agent: Understood, Mr. Davis. We’ll follow up by mail. Have a good day.
+[02:32] Customer: You too.
+[02:34] Agent: Goodbye, Mr. Davis.

@@ -1,0 +1,14 @@
+{
+  "scenario": "ptp_broken",
+  "agent_name": "Alex Chen",
+  "customer_name": "Karen Taylor",
+  "loan_type": "medical debt",
+  "amount_due": 6700,
+  "days_past_due": 133,
+  "expected_ptp_range": [
+    4,
+    6
+  ],
+  "expected_outcome": "Previous PTP broken, partial commitment on new date",
+  "transcript": "[00:00] Agent: Hello, this is Alex Chen calling on behalf of First National Recovery Services. May I have your name and last four digits of your social security number to verify your identity?\n[00:10] Customer: Oh, hi. This is Karen Taylor. Um, my last four is 5678.\n[00:20] Agent: Thank you, Ms. Taylor. I see you have an outstanding balance of $6,700 with our client, and it's been 133 days since the payment was due. Do you recall speaking with one of our agents about making a payment arrangement?\n[00:35] Customer: Oh yeah, I remember that. I said I would pay, but I haven't been able to.\n[00:45] Agent: I understand, Ms. Taylor. Can you explain why you haven't been able to make the payment? Is there a specific reason?\n[01:00] Customer: Well, look, I lost my job a few months ago, and I've been trying to get back on my feet. I didn't mean to break my promise.\n[01:15] Agent: I see. I'm here to help you get back on track, Ms. Taylor. Is there any way you can make a partial payment now to show good faith?\n[01:30] Customer: Um, I could probably send $500 right now. I mean, that's all I can really afford right now.\n[01:45] Agent: Alright, Ms. Taylor, that's a start. I can work with you on that. Can you commit to a date when you can make the next payment?\n[02:00] Customer: Look, I can send another $500 in February. That's the best I can do right now.\n[02:15] Agent: Alright, let's go ahead and make a plan. You'll send $500 today, and then another $500 on February 1st. Can you confirm that?\n[02:30] Customer: Yes, I can confirm that.\n[02:35] Agent: Great. Ms. Taylor, I appreciate your cooperation. I'll send you an email with the details of your agreement. If you have any questions, please don't hesitate to reach out.\n[02:50] Customer: Okay, thank you.\n[02:55] Agent: You're welcome. Have a good day, Ms. Taylor.\n[03:00] Customer: You too. Thank you.\n[03:05] Agent: Goodbye."
+}

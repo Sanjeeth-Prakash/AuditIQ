@@ -1,0 +1,20 @@
+[00:00] Agent: Hello, this is Mike Thompson from First National Recovery Services. Can I speak with John Smith, please?
+[00:05] Customer: Speaking.
+[00:07] Agent: Hi John, this is Mike from First National Recovery Services. We're trying to collect on a home equity line of credit with an outstanding balance of $2,300. Can you confirm your birth year, please?
+[00:15] Customer: Um, hold on a minute, let me check my records.
+[00:20] Customer: Okay, you said something about a home equity line?
+[00:22] Agent: Yes, that’s correct. We need to confirm your identity before we proceed. Can you confirm your birth year, please?
+[00:27] Customer: Look, I need to know what this is about before I give out any personal information.
+[00:33] Agent: Sure, John, I understand. This is about your home equity line with an outstanding balance of $2,300. It’s been 163 days past due. We need to confirm your identity to proceed with the collection process. Can you please confirm your birth year?
+[00:43] Customer: I mean, I don’t see why I should give you my birth year. Can you just tell me what you need from me to settle this debt?
+[00:51] Agent: Well, we need to confirm your identity first, John. Without that, we can’t move forward. Can you at least confirm your last four digits of your social security number?
+[00:58] Customer: I don’t know why you need all this information. Can’t you just look up my account and see how much I owe?
+[01:04] Agent: We need to verify it’s really you to protect your privacy and the integrity of the collection process. Please, can you confirm your last four digits of your social security number?
+[01:12] Customer: Look, I’m not comfortable giving out personal information over the phone. Can you send me a letter or something?
+[01:18] Agent: I understand, John, but we really need that information to proceed. Without it, we can’t resolve this matter. Can you please confirm your last four digits of your social security number?
+[01:27] Customer: I need to think about this. Can I call you back later?
+[01:29] Agent: Well, John, I’d prefer to resolve this now, but if you need to, you can call back with your information. The balance is $2,300 and it’s been 163 days past due.
+[01:38] Customer: Alright, I’ll call you back later then. I need to speak with someone else about this.
+[01:41] Agent: Alright, John. Please call back when you have the information ready. The balance is $2,300 and it’s been 163 days past due. Have a good day.
+[01:49] Customer: Alright, bye.
+[01:50] Agent: Goodbye, John.

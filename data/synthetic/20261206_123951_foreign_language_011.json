@@ -1,0 +1,14 @@
+{
+  "scenario": "foreign_language",
+  "agent_name": "Priya Sharma",
+  "customer_name": "Emily Brown",
+  "loan_type": "personal loan",
+  "amount_due": 3500,
+  "days_past_due": 155,
+  "expected_ptp_range": [
+    5,
+    7
+  ],
+  "expected_outcome": "Payment arrangement partially discussed",
+  "transcript": "[00:00] Agent: Hello, this is Priya Sharma from First National Recovery Services. I'm calling regarding your account at First National Bank. \n[00:06] Customer: Oh, hi. Is it about my loan? I mean, yeh, my loan.\n[00:11] Agent: Yes, that's right. Can I have your name and date of birth for verification purposes, please? \n[00:16] Customer: My name is Emily Brown. Um, date of birth, I mean, I'm sorry, I don't remember it exactly.\n[00:23] Agent: That's alright, Miss Brown. Can you please provide the last four digits of your Social Security Number?\n[00:29] Customer: Oh, I don't know, I mean, I don't have it with me. Can you tell me what this is about?\n[00:35] Agent: Sure, I can explain. Your account is past due, and we're trying to get in touch to discuss a payment plan. \n[00:41] Customer: Past due? I mean, I have been having some issues, um, yeh, some financial difficulties.\n[00:48] Agent: I understand, Ms. Brown. Can you tell me a bit more about your current situation? It may help us find a solution.\n[00:55] Customer: Well, look, I've been struggling, and I haven't been able to make the payments. I mean, I'm trying to figure it out.\n[01:02] Agent: Thank you for sharing that, Ms. Brown. We understand the challenges you're facing. Let's see if we can work out something that fits your needs.\n[01:10] Customer: Can you tell me what kind of options I have? I mean, I don't want to get into any trouble.\n[01:16] Agent: Of course. We can discuss a payment plan that suits your budget. Could you provide me with an estimate of your monthly income?\n[01:23] Customer: My income, um, it's been inconsistent lately. I mean, I work part-time, but it's not steady.\n[01:30] Agent: I see. How about if we start with a smaller monthly payment and then increase it as your income improves? Would that be possible?\n[01:37] Customer: Smaller monthly payment? I mean, I could try, but I'm not sure I can manage it.\n[01:43] Agent: We'll start with a minimum amount that you can comfortably manage. Let's say $150 per month. What do you think?\n[01:50] Customer: $150? I mean, that's better than what I was thinking. But I need to check my finances first.\n[01:57] Agent: That's fine, Ms. Brown. Can you give me a call back next week with your decision? We'll hold the offer for you.\n[02:03] Customer: Hold the offer? I mean, okay, I will call you back next week. Thank you.\n[02:09] Agent: Thank you, Ms. Brown. I look forward to hearing from you next week. Here is the contact number to reach me: [agent's number]. Have a good day.\n[02:16] Customer: Thank you. [hangs up]"
+}

@@ -1,0 +1,16 @@
+[00:00] Agent: Hello, this is Rahul Patel from First National Recovery Services. Before we proceed, I need to inform you that this call may be recorded for quality and training purposes. Is that okay with you, Mr. Smith?
+[00:12] Customer: Look, I know exactly who you are, but I don't think this is going to be a productive conversation.
+[00:20] Agent: I understand, Mr. Smith. To ensure we're speaking to the right person, could I verify your identity? Could you please confirm your name and date of birth?
+[00:27] Customer: Of course, it's John Smith. And my birthday is June 15th, 1978.
+[00:33] Agent: Thank you, Mr. Smith. I see that you have an outstanding balance of $3,500 on your auto loan with us, which is now 145 days overdue.
+[00:42] Customer: I know, I know. But I haven't had the means to make the payments. I've lost my job and my unemployment benefits are about to run out.
+[00:53] Agent: I appreciate your honesty, Mr. Smith. Our records show that we've been trying to reach you multiple times to discuss potential payment options. We really need to get this resolved, as this affects your credit score and can lead to further consequences.
+[01:08] Customer: Look, I've been trying to find a job, but it's been tough. I've been living paycheck to paycheck and I can't afford to pay right now. 
+[01:18] Agent: I understand your situation, Mr. Smith. However, we need to see some sort of resolution. Is there any way you can make a partial payment to show your commitment to getting this resolved?
+[01:28] Customer: I can't make a partial payment, I mean, if I could, I would. But I just can't do it right now. 
+[01:34] Agent: I understand the difficulty you're facing, but I'm going to need to escalate this call to a supervisor if we can't come to an agreement. We need to work out some plan to prevent the situation from getting worse.
+[01:45] Customer: Escalate? Look, I've had enough of this. I'm going to file a complaint with the Consumer Financial Protection Bureau if you keep pushing me. You're the ones who gave me the loan in the first place.
+[01:57] Agent: I can understand your frustration, Mr. Smith. But you're right, we need to address this. Can I connect you to a supervisor who may be able to offer you some alternatives?
+[02:08] Customer: Yes, you better do that or I'll file that complaint.
+[02:12] Agent: Alright, I'll transfer you to a supervisor who can assist you further. One moment please.
+[02:16] Agent: Mr. Smith, I'm transferring you to a supervisor now. Please hold for a moment.

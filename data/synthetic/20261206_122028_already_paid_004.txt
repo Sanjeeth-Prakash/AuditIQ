@@ -1,0 +1,27 @@
+[00:00] Agent: Hello, this is Priya Sharma from First National Recovery Services. May I please speak with Karen Taylor?
+[00:05] Customer: This is Karen Taylor. What is this about?
+[00:08] Agent: Hi Karen, my name is Priya Sharma from First National Recovery Services. We’re reaching out regarding your outstanding auto loan balance of $12,000. Can I confirm your date of birth for verification purposes?
+[00:17] Customer: Oh, wait, I think I’ve already paid this off. Can you verify that first?
+[00:22] Agent: I can certainly help with that, but first, may I confirm your date of birth, please?
+[00:26] Customer: Sure, it’s October 12, 1985.
+[00:29] Agent: Thank you, Karen. Let me check that for you. I’m seeing a balance of $12,000, and your loan is 125 days past due. Did you receive any notifications about this debt?
+[00:37] Customer: I’ve been out of town and really busy. But I definitely paid it off. Can you check my records? I know I made a payment recently.
+[00:44] Agent: Of course, Karen. Let me take a look at your payment history. Hang on a moment.
+[01:00] Agent: Karen, I see there was a payment made, but it seems to be from a different account. Is this the account you intended to pay off?
+[01:06] Customer: No, that’s not it. The payment I made was specifically for this auto loan. Can you find the receipt or transaction ID?
+[01:11] Agent: I understand, Karen. Let me check the transaction ID you might have. Could you provide me with the date of the payment, please?
+[01:17] Customer: Um, it was last week, I think around the 27th.
+[01:20] Agent: Thank you, Karen. Let me verify that for you. Hold on a moment while I look into this.
+[01:30] Agent: Karen, I’m checking the payment details now. It appears your payment might have been processed by a third-party service. Can you recall if you used any service like PayPal or Venmo for this payment?
+[01:38] Customer: No, I used my bank’s online payment feature. I think it’s called BillPay.
+[01:42] Agent: Alright, Karen. Let me check that through. It’s unusual that the payment didn’t show up in our system. I’ll need to look into this further.
+[01:49] Customer: Look, I know I paid it. I can provide the transaction reference number if that helps.
+[01:53] Agent: That would be very helpful, Karen. Could you please provide me with the transaction reference number or any other information that might help verify this payment?
+[01:59] Customer: Sure, it’s a reference number that starts with BPN-2026.
+[02:03] Agent: Thank you, Karen. I’ll need to verify this with our records department. Can I have your email address so I can send you an update once we confirm this information?
+[02:11] Customer: Yes, sure. It’s karen.taylor@example.com.
+[02:15] Agent: Thank you, Karen. I’ll send you an email with the status once we confirm your payment. We’ll also look into why it didn’t show up in our system.
+[02:22] Customer: Thank you, Priya. I appreciate your help.
+[02:24] Agent: You’re welcome, Karen. If you have any further questions, feel free to reach out. Have a great day.
+[02:28] Customer: Thank you, Priya.
+[02:30] Agent: Goodbye, Karen.

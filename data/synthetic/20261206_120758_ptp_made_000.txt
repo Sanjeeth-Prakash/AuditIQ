@@ -1,0 +1,21 @@
+[00:00] Agent: Hello, this is Rahul Patel from First National Recovery Services. Is Jennifer Martinez available?
+[00:05] Customer: Yes, this is Jennifer. How can I help you?
+[00:10] Agent: Hi Jennifer, my name is Rahul. I'm calling about the medical bill that was sent to you. Can I confirm your date of birth to make sure I have the right person?
+[00:20] Customer: Sure, it's January 25, 1985.
+[00:25] Agent: Thank you, Jennifer. This is a reminder regarding the outstanding balance of $2,300 on your medical bill from 168 days ago. We understand that unexpected expenses can sometimes happen, but it's important to resolve this.
+[00:40] Customer: I know, Rahul. I've been trying to figure out how to pay it off.
+[00:45] Agent: That's great to hear, Jennifer. We have some options that might work for you. For example, you can set up a payment plan to help manage the balance more easily.
+[01:00] Customer: Yeah, I've been thinking about that too. Do you have any specific plans that you recommend?
+[01:05] Agent: Absolutely. We can set up a monthly payment plan that fits your budget. If you can commit to a certain amount each month, we can work out a schedule that suits you.
+[01:20] Customer: Okay, I can try that. How much would you suggest per month?
+[01:25] Agent: Well, based on the outstanding balance and the due date, if you could pay $100 monthly, we could clear this within 23 months. Would that work for you?
+[01:40] Customer: That sounds doable, but I need to check my finances first. Can I send you a payment plan later today?
+[01:45] Agent: Absolutely, Jennifer. I appreciate your willingness to resolve this. If you could confirm the amount and date by today, that would be fantastic.
+[02:00] Customer: Alright, I'll do that. When would you like to receive it?
+[02:05] Agent: How about by the end of the day? That way, we can finalize the payment plan and move forward.
+[02:15] Customer: Sure, I'll send it to you by then. Thanks for your help, Rahul.
+[02:20] Agent: You're welcome, Jennifer. I appreciate your cooperation. If you have any questions or need further assistance, feel free to call us back. We’re here to help you.
+[02:30] Customer: Will do, Rahul. Thanks again.
+[02:35] Agent: Have a great day, Jennifer.
+[02:37] Customer: You too. Bye.
+[02:38] Agent: Goodbye.

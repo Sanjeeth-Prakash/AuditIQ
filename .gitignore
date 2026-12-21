@@ -37,3 +37,13 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local-only (never commit): company handover material, tool caches, model blobs
+YuversePipeline/
+.hallmark/
+.playwright-mcp/
+ollama-models/
+
+# Downloaded third-party call audio
+data/more_calls/
+data/retry_calls/

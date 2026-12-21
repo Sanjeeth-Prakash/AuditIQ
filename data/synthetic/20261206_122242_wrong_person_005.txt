@@ -1,0 +1,21 @@
+[00:00] Agent: Hello, this is David Okafor with First National Recovery Services. Is Karen Taylor available?
+[00:04] Customer: This is Karen Taylor, but I think you might have the wrong number.
+[00:08] Agent: Thank you, Ms. Taylor. Can you confirm your date of birth to verify your identity?
+[00:12] Customer: Um, I don’t think you’re supposed to be calling me.
+[00:15] Agent: I understand, but I need to make sure I’m speaking with the right person before we proceed. Can you please confirm your date of birth?
+[00:20] Customer: Well, I’m not the person you should be talking to.
+[00:22] Agent: I see. Can you give me just a moment to verify your information? This is a standard procedure.
+[00:26] Customer: Look, I’m not the Karen Taylor you’re looking for. You have the wrong number.
+[00:30] Agent: I appreciate your cooperation, but I need to confirm that I am speaking with the correct individual before I can end the call.
+[00:35] Customer: I understand, but really, I’m not the person you want to talk to.
+[00:38] Agent: Can you provide the last four digits of your Social Security number to confirm?
+[00:42] Customer: No, I’m not going to give you that. You clearly have the wrong number.
+[00:45] Agent: I understand, but to ensure privacy, I need to verify your identity. This is a standard security measure.
+[00:51] Customer: Look, I’m not trying to be difficult, but I’m not the Karen Taylor you’re looking for.
+[00:55] Agent: I see. Well, in that case, I will confirm the correct number and contact the right person. Thank you for your time, Ms. Taylor.
+[01:00] Customer: Thank you. I really appreciate it.
+[01:02] Agent: Is there anything else I can assist you with today?
+[01:05] Customer: No, I think that’s it. Thanks again.
+[01:07] Agent: Alright, I appreciate your cooperation. Have a great day.
+[01:10] Customer: You too. Goodbye.
+[01:11] Agent: Goodbye.

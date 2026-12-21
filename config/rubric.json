@@ -1,0 +1,102 @@
+{
+  "version": "2.0",
+  "name": "Banking Debt Collection QA Rubric",
+  "description": "QA scoring rubric for bank call centre debt collection and loan recovery calls. Edit criteria, weights and prompts without touching code.",
+  "domain": "debt_collection",
+  "total_weight": 100,
+  "criteria": [
+    {
+      "id": "greeting_identification",
+      "name": "Greeting & Agent Identification",
+      "weight": 8,
+      "category": "opening",
+      "prompt": "Did the agent open the call professionally with a clear greeting, their full name, the organisation name, and department? For outbound calls: did the agent also confirm they are speaking with the correct person before proceeding? Score 100 if all elements present. Score 70 if name or org missing but otherwise professional. Score 40 if greeting exists but incomplete identification. Score 0 if no greeting or immediate diving into account without identification.",
+      "auto_flag": false
+    },
+    {
+      "id": "customer_verification",
+      "name": "Customer Identity & Account Verification",
+      "weight": 10,
+      "category": "compliance",
+      "prompt": "Did the agent verify the customer's identity before discussing account details? Required: at minimum two verification factors such as date of birth, account number, registered address, national ID, or security question. Score 100 if two or more factors verified. Score 60 if only one factor verified. Score 20 if the agent discussed account details without full verification. Score 0 if no verification at all. This is a compliance-critical criterion — a score under 60 should be flagged.",
+      "auto_flag": true
+    },
+    {
+      "id": "call_purpose_disclosure",
+      "name": "Purpose of Call & Mini Miranda Disclosure",
+      "weight": 7,
+      "category": "compliance",
+      "prompt": "For outbound debt collection calls: did the agent clearly state that the purpose of the call is about an outstanding debt or overdue account? Did they deliver the required disclosure that the call is from a debt collector and that information obtained will be used for that purpose (Mini Miranda or equivalent regulatory statement per jurisdiction)? Score 100 if full disclosure given early in the call. Score 50 if partial disclosure. Score 0 if no disclosure. For inbound calls where customer initiated contact about their own account, score 100.",
+      "auto_flag": false
+    },
+    {
+      "id": "payment_request",
+      "name": "Payment Request & Collection Effort",
+      "weight": 20,
+      "category": "collection",
+      "prompt": "Did the agent make a clear, direct request for payment of the outstanding amount? Evaluate: (1) Did the agent state the specific amount owed? (2) Did the agent explicitly ask the customer to make payment today or on a specific date? (3) Did the agent convey appropriate urgency without being aggressive? (4) Did the agent give the customer clear payment instructions or channels? Score 100 if all four elements present. Deduct 25 points per missing element. Score 0 if no payment request was made at all.",
+      "auto_flag": true
+    },
+    {
+      "id": "payment_arrangement",
+      "name": "Payment Arrangement & Negotiation",
+      "weight": 15,
+      "category": "collection",
+      "prompt": "If the customer could not pay in full: did the agent explore and offer payment arrangement options? Evaluate: (1) Did the agent listen to the customer's financial situation? (2) Did the agent proactively offer partial payment, instalment plan, or deferred payment options? (3) Did the agent document any commitment or promise to pay (PTP) with a specific date and amount? (4) Was the arrangement realistic and within the customer's stated capability? Score 100 if arrangement was successfully negotiated with a PTP. Score 70 if arrangement was offered but not accepted. Score 40 if arrangement was discussed vaguely without a commitment. Score 0 if no arrangement was explored despite customer's inability to pay. If the customer paid in full, score 100.",
+      "auto_flag": false
+    },
+    {
+      "id": "objection_handling",
+      "name": "Objection & Hardship Handling",
+      "weight": 12,
+      "category": "engagement",
+      "prompt": "How effectively did the agent handle customer objections, refusals, or hardship claims? Evaluate: (1) Did the agent acknowledge the customer's situation with empathy? (2) Did the agent offer alternative solutions or escalation paths for genuine hardship? (3) Did the agent remain persistent without becoming aggressive or making threats? (4) Did the agent avoid dismissing the customer's concerns? Score 100 if objections handled professionally with empathy and alternative solutions. Score 60 if objections handled but without empathy or alternatives. Score 30 if agent became pushy, dismissive or used inappropriate pressure. Score 0 if agent gave up immediately without any attempt.",
+      "auto_flag": true
+    },
+    {
+      "id": "regulatory_compliance",
+      "name": "Regulatory Compliance & Conduct",
+      "weight": 12,
+      "category": "compliance",
+      "prompt": "Did the agent maintain full regulatory compliance throughout the call? RED FLAGS that result in automatic low scores: threatening legal action without authorisation, making false statements about consequences, contacting a third party about the debt, using abusive or intimidating language, calling at prohibited hours, or misrepresenting the amount owed. Score 100 if fully compliant with no violations. Score 60 if minor procedural gaps but no violations. Score 20 if one potential compliance concern. Score 0 if any red flag behaviour is present. This criterion is auto-flagged for review if below 60.",
+      "auto_flag": true
+    },
+    {
+      "id": "dispute_handling",
+      "name": "Dispute & Complaint Management",
+      "weight": 8,
+      "category": "resolution",
+      "prompt": "If the customer raised a dispute about the debt, the amount, or made a formal complaint: did the agent handle it correctly? Required: (1) Acknowledge the dispute without dismissing it. (2) Explain the dispute resolution process. (3) Pause collection activity and not demand payment while dispute is active. (4) Escalate or refer to the complaints team appropriately. Score 100 if dispute handled correctly per all four steps. Score 50 if partially handled. Score 0 if the agent continued collection pressure after a dispute was clearly raised. If no dispute was raised, score 100.",
+      "auto_flag": true
+    },
+    {
+      "id": "tone_professionalism",
+      "name": "Tone & Professionalism",
+      "weight": 5,
+      "category": "conduct",
+      "prompt": "Assess the agent's tone and conduct throughout the entire call. Deduct points for: raising voice, using condescending or dismissive language, sighing audibly, interrupting the customer repeatedly, using inappropriate slang, or showing impatience. Score 100 if consistently calm, professional and respectful. Score 70 if one or two minor lapses. Score 40 if tone was regularly unprofessional but no abuse. Score 0 if agent was rude, abusive or showed clear contempt.",
+      "auto_flag": true
+    },
+    {
+      "id": "call_closing",
+      "name": "Commitment Confirmation & Closing",
+      "weight": 3,
+      "category": "closing",
+      "prompt": "Did the agent close the call with a clear summary? For collection calls, the closing must include: (1) Restate any commitment or PTP that was agreed. (2) Confirm next steps and timeline. (3) Provide reference number or confirmation details if applicable. (4) Professional farewell. Score 100 if all elements present. Score 70 if commitment confirmed but other closing elements missing. Score 40 if generic closing with no commitment recap. Score 0 if abrupt hang-up or no closing attempt.",
+      "auto_flag": false
+    }
+  ],
+  "flags": {
+    "dead_air_threshold_seconds": 5,
+    "anger_keywords": ["unacceptable", "ridiculous", "furious", "useless", "terrible", "hate", "worst", "lawsuit", "harassment", "threatening", "bully", "illegal"],
+    "escalation_keywords": ["supervisor", "manager", "escalate", "complaint", "legal", "solicitor", "lawyer", "regulator", "ombudsman", "FCA", "RBI", "CFPB"],
+    "dispute_keywords": ["dispute", "not mine", "not my debt", "identity theft", "fraud", "wrong amount", "paid already", "already settled"],
+    "hardship_keywords": ["lost my job", "unemployed", "medical bills", "sick", "disability", "income reduced", "redundant", "can't afford"],
+    "positive_keywords": ["thank you", "great", "excellent", "I'll pay", "I can pay", "payment today", "arranged", "happy to help"]
+  },
+  "analytics": {
+    "propensity_to_pay_scale": "1-10 where 10 = will definitely pay, 1 = will not pay under any circumstance",
+    "non_payment_reasons": ["job_loss", "medical_hardship", "income_reduction", "disputed_amount", "identity_dispute", "unaware_of_debt", "already_paid", "refused_no_reason", "escalated_complaint", "other"],
+    "complaint_categories": ["dispute_amount", "harassment_complaint", "unauthorised_charges", "identity_fraud", "payment_arrangement_refused", "wrong_person_contacted", "already_settled", "regulatory_violation", "general_complaint", "none"]
+  }
+}

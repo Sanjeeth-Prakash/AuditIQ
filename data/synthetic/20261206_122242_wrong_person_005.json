@@ -1,0 +1,14 @@
+{
+  "scenario": "wrong_person",
+  "agent_name": "David Okafor",
+  "customer_name": "Karen Taylor",
+  "loan_type": "medical debt",
+  "amount_due": 950,
+  "days_past_due": 178,
+  "expected_ptp_range": [
+    1,
+    1
+  ],
+  "expected_outcome": "Call ended — wrong contact",
+  "transcript": "[00:00] Agent: Hello, this is David Okafor with First National Recovery Services. Is Karen Taylor available?\n[00:04] Customer: This is Karen Taylor, but I think you might have the wrong number.\n[00:08] Agent: Thank you, Ms. Taylor. Can you confirm your date of birth to verify your identity?\n[00:12] Customer: Um, I don’t think you’re supposed to be calling me.\n[00:15] Agent: I understand, but I need to make sure I’m speaking with the right person before we proceed. Can you please confirm your date of birth?\n[00:20] Customer: Well, I’m not the person you should be talking to.\n[00:22] Agent: I see. Can you give me just a moment to verify your information? This is a standard procedure.\n[00:26] Customer: Look, I’m not the Karen Taylor you’re looking for. You have the wrong number.\n[00:30] Agent: I appreciate your cooperation, but I need to confirm that I am speaking with the correct individual before I can end the call.\n[00:35] Customer: I understand, but really, I’m not the person you want to talk to.\n[00:38] Agent: Can you provide the last four digits of your Social Security number to confirm?\n[00:42] Customer: No, I’m not going to give you that. You clearly have the wrong number.\n[00:45] Agent: I understand, but to ensure privacy, I need to verify your identity. This is a standard security measure.\n[00:51] Customer: Look, I’m not trying to be difficult, but I’m not the Karen Taylor you’re looking for.\n[00:55] Agent: I see. Well, in that case, I will confirm the correct number and contact the right person. Thank you for your time, Ms. Taylor.\n[01:00] Customer: Thank you. I really appreciate it.\n[01:02] Agent: Is there anything else I can assist you with today?\n[01:05] Customer: No, I think that’s it. Thanks again.\n[01:07] Agent: Alright, I appreciate your cooperation. Have a great day.\n[01:10] Customer: You too. Goodbye.\n[01:11] Agent: Goodbye."
+}
