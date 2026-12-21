@@ -170,8 +170,8 @@ venv\Scripts\activate          # Windows
 pip install -r requirements.txt
 
 # Pull a model (pick one based on your hardware)
-ollama pull qwen2.5:7b          # ~4.5 GB VRAM, ~26s/call on GPU
-ollama pull qwen2.5:14b         # 10 GB RAM, ~95s/call on CPU
+ollama pull qwen2.5:7b          # ~5 GB VRAM; about 2-3 min/call on an RTX 3070 Laptop (8 GB)
+ollama pull qwen2.5:14b         # ~10 GB RAM; slower, runs mostly on CPU without a large GPU
 
 cp .env.example .env
 # edit .env: set OLLAMA_MODEL and WHISPER_MODEL_SIZE

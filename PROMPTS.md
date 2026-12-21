@@ -73,17 +73,20 @@ Main baseline failures:
 
 Criteria are defined in `config/rubric.json`. Each criterion has an `id`, `name`, `weight`, and description. The LLM scores 0–100 per criterion and must include a one-line `reasoning` and an `evidence` quote from the transcript.
 
-Current criteria (from `rubric.yaml`):
+Current criteria (from `config/rubric.json`, weights sum to 100):
 
-- `mini_miranda` — did the agent read the required disclosure?
-- `identity_verification` — did the agent verify the customer's identity before discussing the account?
-- `empathy_tone` — did the agent maintain a professional, empathetic tone throughout?
-- `hold_procedure` — did the agent follow hold procedures (ask permission, check back, thank)?
-- `payment_negotiation` — did the agent attempt to negotiate or offer a payment plan?
-- `call_control` — did the agent keep the conversation on track?
-- `compliance_language` — did the agent avoid FDCPA-violating language?
+- `greeting_identification` (8) — did the agent greet and identify themselves and the company?
+- `customer_verification` (10) — did the agent verify the customer's identity before discussing the account?
+- `call_purpose_disclosure` (7) — did the agent clearly state why they were calling?
+- `payment_request` (20) — did the agent clearly ask for payment?
+- `payment_arrangement` (15) — did the agent negotiate or offer a payment plan?
+- `objection_handling` (12) — did the agent handle objections constructively?
+- `regulatory_compliance` (12) — did the agent give required disclosures and avoid non-compliant language?
+- `dispute_handling` (8) — did the agent handle disputes correctly?
+- `tone_professionalism` (5) — did the agent stay professional and empathetic?
+- `call_closing` (3) — did the agent summarise and close the call properly?
 
-To add a criterion: edit `config/rubric.json` and add a matching scoring instruction to `COMBINED_PROMPT`. The LLM needs both — the rubric file configures what gets stored, the prompt governs how it's scored.
+To add or change a criterion, edit `config/rubric.json`. The criteria text is injected into `COMBINED_PROMPT` automatically, and the returned `criterion_id`s must match the rubric ids exactly (the scorer rejects a response where fewer than half match).
 
 ---
 
